@@ -1,0 +1,19 @@
+# See https://redoc.ly/docs/cli/configuration/ for more information.
+apis:
+  main@v1.0.0:
+    root: openapi/openapi.yaml
+    decorators: {}
+    extends: []
+extends:
+  - recommended
+rules:
+  no-unused-components: error
+  info-license: off
+  info-license-url: off
+  tag-description: error
+  no-ambiguous-paths: error
+  operation-2xx-response: error
+  operation-4xx-response: error
+  operation-operationId: error
+  no-invalid-media-type-examples: error
+  no-server-example.com: error
