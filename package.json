@@ -5,7 +5,7 @@
   "scripts": {
     "start": "redocly preview-docs",
     "build-spec": "redocly bundle -o dist",
-    "build-html": "rm -rf docs/* && redocly build-docs openapi/openapi.yaml -o docs/index.html -t template/index.html && cp --verbose template/favicon.png docs/favicon.png",
+    "build-html": "rm -rf docs/* && redocly build-docs api/main.yaml -o docs/index.html -t template/index.html && cp --verbose template/favicon.png docs/favicon.png",
     "test": "redocly lint",
     "stats": "redocly stats"
   },

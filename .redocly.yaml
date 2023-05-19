@@ -1,7 +1,7 @@
 # See https://redoc.ly/docs/cli/configuration/ for more information.
 apis:
   main@v1.0.0:
-    root: openapi/openapi.yaml
+    root: api/main.yaml
     decorators: {}
     extends: []
 extends:
