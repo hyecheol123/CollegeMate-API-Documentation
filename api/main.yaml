@@ -2,22 +2,32 @@ openapi: 3.0.3
 info:
   version: 1.0.0
   title: WithYou
-  # contact:
-  #   url: "https://github.com/hyecheol123"
-  #   email: hyecheol123@gmail.com
+  contact:
+    url: "https://github.com/hyecheol123"
+    email: hyecheol123@gmail.com
   x-logo:
     url: "https://redocly.github.io/openapi-template/logo.png"
-  # description:
-  #   $ref: description/main.md
-# tags:
-#   - name: Auth
-#     description: Authentication API
-#   - name: Calendar
-#     description: API for displaying information on the calendar
-#   - name: Event
-#     description: API dealing with specific event
-#   - name: Participation
-#     description: API for participation ticket
+  description: |
+    This is the API specification for **WithYou** Project.
+    Currently, we are working on the APIs to support Milestone 1, which includes basic features of the application (Authentication, Notification, ...) and Schedule feature.
+
+    Only HTTPS Supports.
+
+    # Security Schemes
+    <SecurityDefinitions />
+tags:
+  - name: Authentication
+    description: Authentication API
+  - name: User
+    description: API for displaying and modifying user's personal information and metadata
+  - name: Friend
+    description: API for displaying and modifying user's friend list
+  - name: Schedule
+    description: API for displaying and modifying user's schedule
+  - name: Notification
+    description: API for handling push notification
+  - name: Miscellaneous
+    description: APIs for other static data, including general application data.
 servers:
   - url: "https://tbd.app"
 # paths:
