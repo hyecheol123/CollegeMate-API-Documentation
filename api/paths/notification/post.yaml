@@ -1,0 +1,64 @@
+tags: 
+  - Notification
+summary: Send Notification
+operationId: sendNotification
+description: |
+
+security: 
+  - {}
+  - applicationKey: []
+requestBody:
+  required: true
+  content:
+    application/json:
+      schema: 
+        type: object
+        properties:
+          email:
+            type: string
+            format: email
+          title:
+            type: string
+          body:
+            type: string
+        required: 
+          - email
+          - title
+          - body
+        example:
+          email: 'collegemate@wisc.edu'
+          title: 'Welcome to CollegeMate!'
+          body: 'We are excited to have you here!'
+        additionalProperties: false
+responses: 
+  "200":
+    description: Success
+    content:
+      application/json:
+        schema: 
+          type: object
+          properties:
+            codeExpireAt:
+              type: string
+              format: datetime ISO String
+            shouldRenewToken:
+              type: boolean
+          required: 
+            - codeExpireAt
+          additionalProperties: false
+        examples:
+          success:
+            summary: Successful request
+            value:
+              codeExpireAt: "2023-05-31T14:48:00.000Z"
+          needTokenRenewal:
+            summary: Successful request, refreshToken renewal needed
+            value:
+              codeExpireAt: "2023-05-31T14:48:00.000Z"
+              shouldRenewToken: true
+  "400":
+    $ref: ../../components/responses/400.yaml
+  "401":
+    $ref: ../../components/responses/401.yaml
+  "403":
+    $ref: ../../components/responses/403.yaml

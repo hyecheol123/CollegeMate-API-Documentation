@@ -1,0 +1,46 @@
+tags: 
+  -  Notification
+summary: Get Recent Notifications List
+operationId: getNotificationsList
+description: |
+  Retrieve Recent Notifications List
+
+  Get list of recent notifications in chronological order.
+  Notifications within 7 days will be returned, up to 20 notifications.
+security:
+  - {}
+  - applicationKey: []
+responses: 
+  "200":
+    description: Success
+    content: 
+      application/json:
+        schema: 
+          type: object
+          properties: 
+            majorList:
+              type: array
+              items:
+                type: string
+          required:
+            - majorList
+          additionalProperties: false
+        examples: 
+          majorsExisting:
+            summary: Majors Existing
+            value: 
+              majorList:
+                - Art
+                - Animal Science
+                - Computer Engineering
+                - Computer Science
+                - Data Science
+                - Physics
+                - Zoology
+          noListedMajors:
+            summary: No Listed Majors
+            value: 
+              majorList:
+                - Undecided
+  "403":
+    $ref: ../../components/responses/403.yaml
