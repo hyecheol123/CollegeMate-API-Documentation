@@ -1,7 +1,7 @@
 {
-  "name": "withyou-api-documentation",
+  "name": "collegemate-api-documentation",
   "version": "1.0.0",
-  "description": "API Documentation for WithYou Project",
+  "description": "API Documentation for Collegemate Project",
   "scripts": {
     "start": "redocly preview-docs",
     "build-spec": "redocly bundle -o dist",
@@ -11,14 +11,14 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/hyecheol123/WithYou-API-Documentation.git"
+    "url": "git+https://github.com/hyecheol123/Collegemate-API-Documentation.git"
   },
   "author": "Hyecheol <hyecheol123@gmail.com> (Jerry)",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/hyecheol123/WithYou-API-Documentation/issues"
+    "url": "https://github.com/hyecheol123/Collegemate-API-Documentation/issues"
   },
-  "homepage": "https://github.com/hyecheol123/WithYou-API-Documentation#readme",
+  "homepage": "https://github.com/hyecheol123/Collegemate-API-Documentation#readme",
   "dependencies": {
     "@redocly/cli": "^1.0.0-beta.126"
   }

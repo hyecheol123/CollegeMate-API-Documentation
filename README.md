@@ -1,8 +1,8 @@
-# WithYou API Documentation
+# Collegemate API Documentation
 
 Site Link: *TBD*
 
-This repository contains [ReDoc](https://github.com/Redocly/redoc) resources (complying OpenAPI specification) for the RESTful API documentation of **WithYou** project.  
+This repository contains [ReDoc](https://github.com/Redocly/redoc) resources (complying OpenAPI specification) for the RESTful API documentation of **Collegemate** project.  
 
 We are working on the features and specification of this API.
 Currently, we are working on the APIs to support Milestone 1, which includes basic features of the application (Authentication, Notification, ...) and Schedule feature.

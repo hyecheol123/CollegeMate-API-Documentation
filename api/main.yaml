@@ -1,14 +1,14 @@
 openapi: 3.0.3
 info:
   version: 1.0.0
-  title: WithYou
+  title: Collegemate
   contact:
     url: "https://github.com/hyecheol123"
     email: hyecheol123@gmail.com
   x-logo:
     url: "https://redocly.github.io/openapi-template/logo.png"
   description: |
-    This is the API specification for **WithYou** Project.
+    This is the API specification for **Collegemate** Project.
     Currently, we are working on the APIs to support Milestone 1, which includes basic features of the application (Authentication, Notification, ...) and Schedule feature.
 
     Only HTTPS Supports.
