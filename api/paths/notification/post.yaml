@@ -3,7 +3,14 @@ tags:
 summary: Send Notification
 operationId: sendNotification
 description: |
+  Send Notification and save it to database
+  Send notification to the specified email address.
 
+  Verify the access token and check if the user is an admin.
+
+  *403 Forbidden* will be thrown if the user is not an admin.
+  *401 Unauthorized* will be thrown if the token is expired or invalid.
+  *400 Bad Request* will be thrown if the request body violates the schema.
 security: 
   - {}
   - applicationKey: []
