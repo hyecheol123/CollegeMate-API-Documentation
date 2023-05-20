@@ -35,51 +35,16 @@ paths:
   /announcement:
     get: # Get Announcements
       $ref: paths/announcement/get.yaml
-  # /tnc:
-  #   get: # Get Terms and Conditions
-  #     $ref: paths/tnc/get.yaml
+  /tnc:
+    get: # Get Terms and Conditions
+      $ref: paths/tnc/get.yaml
   # /majorlist:
   #   get: # Get Majors List
   #     $ref: paths/majorlist/get.yaml
-#   # Auth APIs
-#   /auth/login:
-#     post: # Login (Other sessions will automatically logout)
-#       $ref: paths/auth/login/post.yaml
-#   /auth/logout:
-#     delete: # Logout
-#       $ref: paths/auth/logout/delete.yaml
-#   /auth/renew:
-#     get: # Renew Token
-#       $ref: paths/auth/renew/get.yaml
-#   /auth/password:
-#     put: # Change Password
-#       $ref: paths/auth/password/put.yaml
 #   # Calendar APIs
 #   /{year}-{month}:
 #     get: # Retrieve event list for each month
 #       $ref: paths/{year}-{month}/get.yaml
-#   # Event APIs
-#   /event:
-#     post: # Add Event
-#       $ref: paths/event/post.yaml
-#   /event/{eventID}:
-#     delete: # Delete Event
-#       $ref: paths/event/{eventID}/delete.yaml
-#     put: # Modify Event
-#       $ref: paths/event/{eventID}/put.yaml
-#     get: # View Event
-#       $ref: paths/event/{eventID}/get.yaml
-#   # Ticket APIs
-#   /event/{eventID}/participate:
-#     post: # Make Participation Ticket
-#       $ref: paths/event/{eventID}/participate/post.yaml
-#     get: # View Participants
-#       $ref: paths/event/{eventID}/participate/get.yaml
-#   /event/{eventID}/participate/{ticketID}:
-#     put: # Modify Participation Ticket
-#       $ref: paths/event/{eventID}/participate/{ticketID}/put.yaml
-#     delete: # Delete Participation Ticket
-#       $ref: paths/event/{eventID}/participate/{ticketID}/delete.yaml
 components:
   securitySchemes:
     accessToken:
