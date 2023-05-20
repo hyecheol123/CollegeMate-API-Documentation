@@ -31,6 +31,28 @@ tags:
 servers:
   - url: "https://tbd.app"
 paths:
+  # Authentication APIs
+  /auth/request:
+    post: # Initiate OTP Request
+      $ref: paths/auth/request/post.yaml
+  /auth/request/{requestId}/resend:
+    post: # OTP Code resend request
+      $ref: paths/auth/request/{requestId}/resend/post.yaml
+  /auth/request/{requestId}/code:
+    post: # Enter OTP Code
+      $ref: paths/auth/request/{requestId}/code/post.yaml
+  /auth/request/{requestId}/verify:
+    get: # Verify OTP Request (Server Use Only)
+      $ref: paths/auth/request/{requestId}/verify/get.yaml
+  /auth/logout:
+    delete: # Logout
+      $ref: paths/auth/logout/delete.yaml
+  /auth/renew:
+    get: # Renew Token
+      $ref: paths/auth/renew/get.yaml
+  /auth/login:
+    post: # Server/Admin Authentication Token (Server Use Only)
+      $ref: paths/auth/login/post.yaml
   # Miscellaneous APIs
   /announcement:
     get: # Get Announcements
