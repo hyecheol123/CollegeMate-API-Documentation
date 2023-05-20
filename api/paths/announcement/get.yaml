@@ -46,10 +46,6 @@ responses:
             - numAnnouncement
           additionalProperties: false
         examples: 
-          noAnnouncement:
-            summary: No Announcement
-            value: 
-              numAnnouncement: 0
           haveAnnouncements:
             summary: Have Announcements
             value: 
@@ -73,5 +69,9 @@ responses:
                     During 3:00 AM to 5:00 AM of July 29th, users may not able to access to our application due to scheduled maintenance.
                     Sorry for the inconvenience.
                   datetime: "2023-05-02T14:48:00.000Z"
+          noAnnouncement:
+            summary: No Announcement
+            value: 
+              numAnnouncement: 0
   "403":
     $ref: ../../components/responses/403.yaml
