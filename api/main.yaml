@@ -38,9 +38,9 @@ paths:
   /tnc:
     get: # Get Terms and Conditions
       $ref: paths/tnc/get.yaml
-  # /majorlist:
-  #   get: # Get Majors List
-  #     $ref: paths/majorlist/get.yaml
+  /majorlist:
+    get: # Get Majors List
+      $ref: paths/majorlist/get.yaml
 #   # Calendar APIs
 #   /{year}-{month}:
 #     get: # Retrieve event list for each month
