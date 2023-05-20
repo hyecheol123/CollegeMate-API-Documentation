@@ -3,7 +3,7 @@ tags:
 summary: Send Notification
 operationId: sendNotification
 description: |
-  Send Notification and save it to database
+  Send Notification and save it to database.
   Send notification to the specified email address.
 
   Verify the access token and check if the user is an admin.
@@ -40,29 +40,6 @@ requestBody:
 responses: 
   "200":
     description: Success
-    content:
-      application/json:
-        schema: 
-          type: object
-          properties:
-            codeExpireAt:
-              type: string
-              format: datetime ISO String
-            shouldRenewToken:
-              type: boolean
-          required: 
-            - codeExpireAt
-          additionalProperties: false
-        examples:
-          success:
-            summary: Successful request
-            value:
-              codeExpireAt: "2023-05-31T14:48:00.000Z"
-          needTokenRenewal:
-            summary: Successful request, refreshToken renewal needed
-            value:
-              codeExpireAt: "2023-05-31T14:48:00.000Z"
-              shouldRenewToken: true
   "400":
     $ref: ../../components/responses/400.yaml
   "401":
