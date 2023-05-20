@@ -1,0 +1,77 @@
+tags: 
+  -  Miscellaneous
+summary: Get Announcements
+operationId: getAnnouncements
+description: |
+  Get list of Announcements.
+
+  No need of authentication.  
+  However, *403 Forbidden* may occur with API requests from not allowed Origin.
+  For the mobile application, you have to send application key.
+security:
+  - {}
+  - applicationKey: []
+responses: 
+  "200":
+    description: Success
+    content: 
+      application/json:
+        schema: 
+          type: object
+          properties: 
+            numAnnouncement:
+              type: number
+              minimum: 0
+            announcementList:
+              type: array
+              items: 
+                type: object
+                properties: 
+                  id:
+                    type: string
+                  title:
+                    type: string
+                  content:
+                    type: string
+                  datetime:
+                    type: string
+                    format: datetime ISO String
+                required:
+                  - id
+                  - title
+                  - content
+                  - datetime
+                additionalProperties: false
+          required:
+            - numAnnouncement
+          additionalProperties: false
+        examples: 
+          noAnnouncement:
+            summary: No Announcement
+            value: 
+              numAnnouncement: 0
+          haveAnnouncements:
+            summary: Have Announcements
+            value: 
+              numAnnouncement: 3
+              announcementList:
+                - id: goNEu9Jqp62FVJw2t7W66bYIhVCP5JAL0I5VmMdNmg4
+                  title: (July 2023) Scheduled Maintenance
+                  content: |
+                    During 3:00 AM to 5:00 AM of July 29th, users may not able to access to our application due to scheduled maintenance.
+                    Sorry for the inconvenience.
+                  datetime: "2023-05-30T14:48:00.000Z"
+                - id: zntfSaf9yreVZLhBjfl_D-I-OnvygPdyurRpJjXrqYI
+                  title: (August 2023) Scheduled Maintenance
+                  content: |
+                    During 3:00 AM to 5:00 AM of July 29th, users may not able to access to our application due to scheduled maintenance.
+                    Sorry for the inconvenience.
+                  datetime: "2023-05-31T14:48:00.000Z"
+                - id: fU-yU5khnbrAgGDfuZrBSP5NXwnZ4fTUEtA1rTmyBXs
+                  title: (September 2023) Scheduled Maintenance
+                  content: |
+                    During 3:00 AM to 5:00 AM of July 29th, users may not able to access to our application due to scheduled maintenance.
+                    Sorry for the inconvenience.
+                  datetime: "2023-05-02T14:48:00.000Z"
+  "403":
+    $ref: ../../components/responses/403.yaml

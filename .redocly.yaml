@@ -2,8 +2,6 @@
 apis:
   main@v1.0.0:
     root: api/main.yaml
-    decorators: {}
-    extends: []
 extends:
   - recommended
 rules:

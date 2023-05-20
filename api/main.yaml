@@ -30,7 +30,17 @@ tags:
     description: APIs for other static data, including general application data.
 servers:
   - url: "https://tbd.app"
-# paths:
+paths:
+  # Miscellaneous APIs
+  /announcement:
+    get: # Get Announcements
+      $ref: paths/announcement/get.yaml
+  # /tnc:
+  #   get: # Get Terms and Conditions
+  #     $ref: paths/tnc/get.yaml
+  # /majorlist:
+  #   get: # Get Majors List
+  #     $ref: paths/majorlist/get.yaml
 #   # Auth APIs
 #   /auth/login:
 #     post: # Login (Other sessions will automatically logout)
@@ -85,3 +95,9 @@ components:
       description: |
         Refresh token will be used to **renew expired access token**.
         If the refresh token also expired, the user need to login again by using basic authentication.
+    applicationKey:
+      type: apiKey
+      in: header
+      name: X-APPLICATION-KEY
+      description: |
+        Key to verify requests from mobile application.
