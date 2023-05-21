@@ -1,0 +1,38 @@
+tags: 
+  - Authentication
+summary: Renew Token
+operationId: renewToken
+description: |
+  Renew accessToken using refreshToken.
+  If refreshToken is about to expire (15 min before expire), renew refreshToken together.
+
+  For mobile application: client should explicitly update tokens.
+
+  *401 Unauthenticated* will be thrown if there is no token or expired token provided.
+
+  *403 Forbidden* may also occur with API requests from not allowed Origin.
+  For the mobile application, you have to send application key.
+security: 
+  - refreshToken: []
+  - refreshToken: []
+    applicationKey: []
+responses:
+  "200":
+    description: Success
+    headers:
+      Set-Cookie:
+        description: "Access Token"
+        schema:
+          type: string
+          readOnly: true
+          example: "X-ACCESS-TOKEN=abcdef1234; Domain=api.bshs.or.kr; Path=/; Secure; HttpOnly; SameSite=Strict; Expires=<Expire Date>"
+      "\0Set-Cookie":
+        description: "Refresh Token (Optional)"
+        schema:
+          type: string
+          readOnly: true
+          example: "X-REFRESH-TOKEN=abcdef1234; Domain=api.bshs.or.kr; Path=/auth; Secure; HttpOnly; SameSite=Strict; Expires=<Expire Date>"
+  "401":
+    $ref: ../../../components/responses/401.yaml
+  "403":
+    $ref: ../../../components/responses/403.yaml
