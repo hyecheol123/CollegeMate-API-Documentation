@@ -51,7 +51,7 @@ paths:
     get: # Renew Token
       $ref: paths/auth/renew/get.yaml
   /auth/login:
-    post: # Server/Admin Authentication Token (Server Use Only)
+    post: # Get Server/Admin Authentication Token (Server Use Only)
       $ref: paths/auth/login/post.yaml
   # Miscellaneous APIs
   /announcement:
