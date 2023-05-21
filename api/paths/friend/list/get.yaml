@@ -12,6 +12,15 @@ description: |
 security:
   - {}
   - applicationKey: []
+requestBody: 
+  required: true
+  content:
+    application/json:
+      schema: 
+        type: string
+        format: email
+      example: 
+        "shan258@wisc.edu"
 responses: 
   "200":
     description: Success
@@ -30,11 +39,11 @@ responses:
             summary: Response on successful request
             value: 
               friendList:
-                - shan258@wisc.edu
-                - dkim01@wisc.edu
-                - jjang43@wisc.edu
-                - jkim931@wisc.edu
-                - yju123@wisc.edu
+                - "shan258@wisc.edu"
+                - "dkim01@wisc.edu"
+                - "jjang43@wisc.edu"
+                - "jkim931@wisc.edu"
+                - "yju123@wisc.edu"
   "401":
     $ref: ../../../components/responses/401.yaml
   "403":

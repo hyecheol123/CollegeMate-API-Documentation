@@ -47,7 +47,7 @@ responses:
             - notifications
           additionalProperties: false
         examples: 
-          majorsExisting:
+          success:
             summary: Notifications found
             value:
               notifications:
