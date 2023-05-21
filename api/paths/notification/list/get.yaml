@@ -8,27 +8,14 @@ description: |
   Get list of recent notifications in chronological order.
   Notifications within 7 days will be returned, up to 20 notifications.
 
-  *403 Forbidden* will be thrown if the user is not specified user.
-  *401 Unauthorized* will be thrown if the token is expired or invalid.
-  *400 Bad Request* will be thrown if the request body violates the schema.
+  *401 Unauthenticated* will be thrown if there is no token or expired token provided.
+
+  *403 Forbidden* may also occur with API requests from not allowed Origin.
+  For the mobile application, you have to send application key.
 security:
-  - {}
-  - applicationKey: []
-requestBody:
-  required: true
-  content:
-    application/json:
-      schema: 
-        type: object
-        properties:
-          email:
-            type: string
-            format: email
-        required: 
-          - email
-        example:
-          email: 'collegemate@wisc.edu'
-        additionalProperties: false
+  - accessToken: []
+  - accessToken: []
+    applicationKey: []
 responses: 
   "200":
     description: Success
@@ -51,6 +38,11 @@ responses:
                   sent:
                     type: string
                     format: datetime ISO String
+                required:
+                  - id
+                  - title
+                  - sent
+                additionalProperties: false
           required:
             - notifications
           additionalProperties: false
@@ -60,23 +52,12 @@ responses:
             value:
               notifications:
                 - id: 'sadf989hvsad93ikj'
-                  title: 'Welcome to CollegeMate!'
-                  body: 'We are excited to have you here!'
+                  title: 'Steve wants to connect with you!!'
+                  body: 'Checkout your recent friends request'
                   sent: "2023-05-31T14:48:00.000Z"
                 - id: 'adsjbzvxn91fdsa'
-                  title: 'Serious Bug Found'
-                  body: 'We are working on it.'
-                  sent: "2023-05-31T14:48:00.000Z"
-                - id: 'pan1l30fcka12fdcs'
-                  title: 'New Feature'
-                  body: 'We have added a new feature!'
-                  sent: "2023-05-31T14:48:00.000Z"
-                - id: 'pqodmv01nfkd234dfa'
-                  title: 'Login Issue'
-                  body: 'We are working on it.'
-                  sent: "2023-05-31T14:48:00.000Z"
-  "400":
-    $ref: ../../../components/responses/400.yaml
+                  title: 'Your COMP SCI 537 Session was removed!'
+                  sent: "2023-06-02T14:48:00.000Z"
   "401":
     $ref: ../../../components/responses/401.yaml
   "403":
