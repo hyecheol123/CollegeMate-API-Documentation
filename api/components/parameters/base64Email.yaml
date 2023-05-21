@@ -1,6 +1,6 @@
 name: base64Email
 in: path
-description: User Email associated with the account
+description: Base64UrlSafe-encoded User Email associated with the account
 required: true
 schema:
   type: string
