@@ -1,0 +1,53 @@
+tags: 
+  - Authentication
+summary: Logout
+operationId: logout
+description: |
+  Logout from current session.
+  Invalidate RefreshToken and accessToken.
+
+  For mobile application: client should explicitly remove tokens.
+
+  *401 Unauthenticated* will be thrown if there is no token or expired token provided.
+
+  *403 Forbidden* may also occur with API requests from not allowed Origin.
+  For the mobile application, you have to send application key.
+security: 
+  - refreshToken: []
+  - refreshToken: []
+    applicationKey: []
+responses: 
+  "200":
+    description: Success
+    headers:
+      Set-Cookie:
+        description: Expire Access Token
+        schema:
+          type: string
+          readOnly: true
+          example: "X-ACCESS-TOKEN=;"
+      "\0Set-Cookie":
+        description: Expire Refresh Token
+        schema:
+          type: string
+          readOnly: true
+          example: "X-REFRESH-TOKEN=;"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            loggedOut:
+              type: boolean
+          required: 
+            - loggedOut
+          additionalProperties: false
+        examples:
+          success:
+            summary: Logout Success
+            value:
+              loggedOut: true
+  "401":
+    $ref: ../../../components/responses/401.yaml
+  "403":
+    $ref: ../../../components/responses/403.yaml
