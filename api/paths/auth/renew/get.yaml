@@ -6,6 +6,8 @@ description: |
   Renew accessToken using refreshToken.
   If refreshToken is about to expire (15 min before expire), renew refreshToken together.
 
+  If new Terms and Condition version found, send boolean flag to let user know they have to agree with new terms and condition.
+
   For mobile application: client should explicitly update tokens.
 
   *401 Unauthenticated* will be thrown if there is no token or expired token provided.
@@ -32,6 +34,22 @@ responses:
           type: string
           readOnly: true
           example: "X-REFRESH-TOKEN=abcdef1234; Domain=api.bshs.or.kr; Path=/auth; Secure; HttpOnly; SameSite=Strict; Expires=<Expire Date>"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            needNewTNCAccpet:
+              type: boolean
+          additionalProperties: false
+        examples: 
+          success:
+            summary: Success / Accepted TNC up to date
+            value: {}
+          tncmodified:
+            summary: Success / New TNC check required
+            value:
+              needNewTNCAccpet: true
   "401":
     $ref: ../../../components/responses/401.yaml
   "403":
