@@ -53,6 +53,26 @@ paths:
   /auth/login:
     post: # Get Server/Admin Authentication Token (Server Use Only)
       $ref: paths/auth/login/post.yaml
+  # User APIs
+  /user:
+    post: # Create User
+      $ref: paths/user/post.yaml
+  /user/{base64Email}:
+    delete: # Delete Account
+      $ref: paths/user/{base64Email}/delete.yaml
+    patch: # Update User profile
+      $ref: paths/user/{base64Email}/patch.yaml
+    get: # Get User Profile
+      $ref: paths/user/{base64Email}/get.yaml
+  /user/accepttnc:
+    post: # Accept new Terms and Conditions
+      $ref: paths/user/accepttnc/post.yaml
+  /user/lastlogin:
+    post: # Update Last Login (Authentication Server / Admin Use Only)
+      $ref: paths/user/lastlogin/post.yaml
+  /user/lock:
+    post: # Lock User (Server Use Only)
+      $ref: paths/user/lock/post.yaml
   # Miscellaneous APIs
   /announcement:
     get: # Get Announcements
