@@ -1,0 +1,68 @@
+tags: 
+  - Authentication
+summary: Verify OTP Request (Server Use Only)
+operationId: verifyOTPRequest
+description: |
+  Other APIs relies on the OTP Request will check whether the OTP request were fulfilled or not with this API.
+  Upon successful request, responseBody will have boolean flag indicating whether the OTP request were fulfilled or not.
+
+  If the token is missing or expired, this API would return *401 Unauthenticated*.
+
+  If the token does not belongs to the microservices, *403 Forbidden* will be thrown.
+
+  This API could be only called internally.
+  Users could not able to use this API.
+  **Only API servers could use this API**.
+security: 
+  - microserviceToken: []
+parameters: 
+  - name: requestId
+    in: path
+    description: Unique ID of the OTP verification request
+    required: true
+    schema: 
+      type: string
+responses: 
+  "200":
+    description: Success
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            email:
+              type: string
+              format: email
+            purpose:
+              type: string
+              enum: ["signup", "signin", "sudo"]
+            verified:
+              type: boolean
+            expireAt:
+              type: string
+              format: datetime ISO String 
+          required:
+            - email
+            - purpose
+            - verified
+          additionalProperties: false
+        examples:
+          otpVerified:
+            summary: OTP Verified
+            value:
+              email: 'collegemate@wisc.edu'
+              purpose: 'signin'
+              verified: true
+              expireAt: "2023-05-31T14:48:00.000Z"
+          otpNotVerified:
+            summary: OTP Not Verified
+            value:
+              email: 'collegemate@wisc.edu'
+              purpose: 'signin'
+              verified: false
+  "401":
+    $ref: ../../../../../components/responses/401.yaml
+  "403":
+    $ref: ../../../../../components/responses/403.yaml
+  "404":
+    $ref: ../../../../../components/responses/404.yaml
