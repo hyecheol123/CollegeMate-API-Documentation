@@ -16,9 +16,24 @@ security:
   - microserviceToken: []
 parameters: 
   - $ref: ../../../../components/parameters/base64Email.yaml
+requestBody: 
+  required: true
+  content: 
+    application/json:
+      schema: 
+        type: object
+        properties: 
+          lastLogin:
+            type: string
+            format: datetime ISO String
+        required: 
+          - lastLogin
+        additionalProperties: false
 responses:
   "200":
     description: Successfully Updated
+  "400":
+    $ref: ../../../../components/responses/400.yaml
   "401":
     $ref: ../../../../components/responses/401.yaml
   "403":
