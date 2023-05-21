@@ -1,0 +1,43 @@
+tags: 
+  - Authentication
+summary: Get Server/Admin Authentication Token (Server Use Only)
+operationId: getServerAuthToken
+description: |
+  Using microserviceKey to retrieve microserviceToken.
+
+  If the key is missing, this API would return *401 Unauthenticated*.
+
+  If the key is invalid, this API would return *403 Forbidden*.
+
+  This API could be only called internally.
+  Users could not able to use this API.
+  **Only API servers could use this API**.
+security: 
+  - microserviceKey: []
+responses:
+  "200":
+    description: Success
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            microserviceToken:
+              type: string
+            expiresAt:
+              type: string
+              format: datetime ISO String
+          required:
+            - microserviceToken
+            - expiresAt
+          additionalProperties: false
+        examples:
+          successSignin:
+            summary: Signin Success
+            value:
+              microserviceToken: '<JWT Token>'
+              expiresAt: "2023-05-31T14:48:00.000Z"
+  "401":
+    $ref: ../../../components/responses/401.yaml
+  "403":
+    $ref: ../../../components/responses/403.yaml

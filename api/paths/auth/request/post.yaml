@@ -1,0 +1,84 @@
+tags: 
+  - Authentication
+summary: Initiate OTP Request
+operationId: initiateOTPRequest
+description: |
+  Initiate OTP request.
+  This OTP verification could be used for various purposes, including email verification upon user signup, signin and re-verification of user's permission (required for some dangerous operations).
+
+  For signup and signin OTP request, API will not verify the token.
+  However, for the OTP verification requests for super user permission, API will verify the refreshToken.
+  If the request with sudo purpose sent with expired refreshToken or without refreshToken, *401 Unauthenticated* will thrown.
+  If the sent refreshToken is about to expire, flag suggesting token renewal will be sent back to client.
+
+  *403 Forbidden* may also occur with API requests from not allowed Origin.
+  For the mobile application, you have to send application key.
+
+  Users would get an One-Time Passcode to the email upon successfully posted OTP request.
+  The code will expire in 3 minutes, and successful OTP request is valid for another 10 minutes after the verification.
+  API server will verify whether the OTP request is valid or not upon user's request, if the operation requires the OTP verification.
+  Note that during the 10 minutes timeframe after successful OTP verification, client could use the same requestId to do the \"dangerous\" operatoins without further verification.
+security: 
+  - {}
+  - applicationKey: []
+  - refreshToken: []
+  - refreshToken: []
+    applicationKey: []
+requestBody:
+  required: true
+  content:
+    application/json:
+      schema: 
+        type: object
+        properties:
+          email:
+            type: string
+            format: email
+          purpose:
+            type: string
+            enum: ["signup", "signin", "sudo"]
+        required:
+          - email
+          - purpose
+        example:
+          email: "collegemate@wisc.edu"
+          purpose: "signin"
+        additionalProperties: false
+responses: 
+  "201":
+    description: Success
+    content:
+      application/json:
+        schema: 
+          type: object
+          properties: 
+            requestId:
+              type: string
+            codeExpireAt:
+              type: string
+              format: datetime ISO String
+            shouldRenewToken:
+              type: boolean
+          required: 
+            - requestId
+            - codeExpireAt
+          additionalProperties: false
+        examples:
+          success:
+            summary: Successful request
+            value:
+              requestId: goNEu9Jqp62FVJw208466bYIhVCP5JAL0I5VmMdNmg4
+              codeExpireAt: "2023-05-31T14:48:00.000Z"
+          needTokenRenewal:
+            summary: Successful request, refreshToken renewal needed
+            value:
+              requestId: goNEu9Jqp62FVJw208466bYIhVCP5JAL0I5VmMdNmg4
+              codeExpireAt: "2023-05-31T14:48:00.000Z"
+              shouldRenewToken: true
+  "400":
+    $ref: ../../../components/responses/400.yaml
+  "401":
+    $ref: ../../../components/responses/401.yaml
+  "403":
+    $ref: ../../../components/responses/403.yaml
+  
