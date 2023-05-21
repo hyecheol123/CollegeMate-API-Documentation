@@ -64,15 +64,15 @@ paths:
       $ref: paths/user/{base64Email}/patch.yaml
     get: # Get User Profile
       $ref: paths/user/{base64Email}/get.yaml
-  /user/accepttnc:
+  /user/{base64Email}/accepttnc:
     post: # Accept new Terms and Conditions
-      $ref: paths/user/accepttnc/post.yaml
-  /user/lastlogin:
+      $ref: paths/user/{base64Email}/accepttnc/post.yaml
+  /user/{base64Email}/lastlogin:
     post: # Update Last Login (Authentication Server / Admin Use Only)
-      $ref: paths/user/lastlogin/post.yaml
-  /user/lock:
+      $ref: paths/user/{base64Email}/lastlogin/post.yaml
+  /user/{base64Email}/lock:
     post: # Lock User (Server Use Only)
-      $ref: paths/user/lock/post.yaml
+      $ref: paths/user/{base64Email}/lock/post.yaml
   # Notification APIs
   /notification:
     post: # Send Notification
