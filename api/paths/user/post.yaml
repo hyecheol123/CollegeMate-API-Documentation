@@ -35,8 +35,8 @@ requestBody:
             type: string
           year:
             type: string
-            enum: ['freshmen (1)', 'sophomore (2)', 'junior (3)', 'senior (4)', 'super senior (5+)']
-          tncVersoin:
+            enum: ['Freshmen (1)', 'Sophomore (2)', 'Junior (3)', 'Senior (4)', 'Super Senior (5+)']
+          tncVersion:
             type: string
         required: 
           - email
@@ -45,6 +45,12 @@ requestBody:
           - year
           - tncVersion
         additionalProperties: false
+        example:
+          email: collegemate@wisc.edu
+          nickname: Bucky
+          major: Computer Science
+          year: Senior (4)
+          tncVersion: 'v1.0.2'
 responses: 
   '201':
     description: Successfully Created

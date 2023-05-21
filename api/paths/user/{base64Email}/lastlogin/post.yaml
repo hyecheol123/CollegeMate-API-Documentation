@@ -29,6 +29,8 @@ requestBody:
         required: 
           - lastLogin
         additionalProperties: false
+        example: 
+          lastLogin: "2023-05-31T14:48:00.000Z"
 responses:
   "200":
     description: Successfully Updated
