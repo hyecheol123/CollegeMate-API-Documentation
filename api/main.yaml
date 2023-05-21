@@ -73,6 +73,13 @@ paths:
   /user/lock:
     post: # Lock User (Server Use Only)
       $ref: paths/user/lock/post.yaml
+  # Notification APIs
+  /notification:
+    post: # Send Notification
+      $ref: paths/notification/post.yaml
+  /notification/list:
+    get: # Retrieve Notification
+      $ref: paths/notification/list/get.yaml
   # Miscellaneous APIs
   /announcement:
     get: # Get Announcements
