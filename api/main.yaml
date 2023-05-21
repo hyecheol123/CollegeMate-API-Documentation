@@ -53,6 +53,24 @@ paths:
   /auth/login:
     post: # Get Server/Admin Authentication Token (Server Use Only)
       $ref: paths/auth/login/post.yaml
+  # Friend APIs
+  /friend/list:
+    get: # Get Friend List
+      $ref: paths/friend/list/get.yaml
+  /friend/received:
+    get: # Get Received Friend Request List
+      $ref: paths/friend/received/get.yaml
+  /friend/sent:
+    delete: # Cancel sent Friend Request
+      $ref: paths/friend/sent/delete.yaml
+    post: # Send Friend Request
+      $ref: paths/friend/sent/post.yaml
+  /friend/sent/list:
+    get: # Get Sent Friend Request List
+      $ref: paths/friend/sent/list/get.yaml
+  # Accept Friend Request
+  # Reject Friend Request  
+
   # Notification APIs
   /notification:
     post: # Send Notification

@@ -1,0 +1,41 @@
+tags: 
+  -  Friend
+summary: Get Friend List
+operationId: getFriendList
+description: |
+  Get list of all fiends of the user.
+
+  *401 Unauthenticated* will be thrown if there is no token or expired token provided.
+
+  *403 Forbidden* may also occur with API requests from not allowed Origin.
+  For the mobile application, you have to send application key.
+security:
+  - {}
+  - applicationKey: []
+responses: 
+  "200":
+    description: Success
+    content: 
+      application/json:
+        schema: 
+          type: object
+          properties: 
+            friendList:
+              type: array
+              items:
+                type: string
+          additionalProperties: false
+        examples: 
+          success:
+            summary: Response on successful request
+            value: 
+              friendList:
+                - shan258@wisc.edu
+                - dkim01@wisc.edu
+                - jjang43@wisc.edu
+                - jkim931@wisc.edu
+                - yju123@wisc.edu
+  "401":
+    $ref: ../../../components/responses/401.yaml
+  "403":
+    $ref: ../../../components/responses/403.yaml
