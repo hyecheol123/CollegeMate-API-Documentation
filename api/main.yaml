@@ -53,6 +53,13 @@ paths:
   /auth/login:
     post: # Get Server/Admin Authentication Token (Server Use Only)
       $ref: paths/auth/login/post.yaml
+  # Notification APIs
+  /notification:
+    post: # Send Notification
+      $ref: paths/notification/post.yaml
+  /notification/list:
+    get: # Retrieve Notification
+      $ref: paths/notification/list/get.yaml
   # Miscellaneous APIs
   /announcement:
     get: # Get Announcements
