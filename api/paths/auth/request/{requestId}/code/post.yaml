@@ -6,7 +6,9 @@ description: |
   API used to enter and verify OTP code.
 
   Upon successful verification, for signin and signup request, new accessToken and refreshToken will be issued.
-  Also, this API will check the current accepted TNC version of user.
+  For signup, the token expiration time will be 10 mintues and 60 minutes, while signin request will have token alive for 10 minutes and 180 minutes (or 30 days, for mobile applicaiton, depending on the user's setting)
+
+  Also, this API will check the current accepted TNC version of user (for signin request).
   If user need to accept new TNC, boolean flag will be sent.
   
   For signup and signin OTP request, API will not verify the token.
