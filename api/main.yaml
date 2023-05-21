@@ -68,7 +68,7 @@ paths:
     post: # Accept new Terms and Conditions
       $ref: paths/user/{base64Email}/accepttnc/post.yaml
   /user/{base64Email}/lastlogin:
-    post: # Update Last Login (Authentication Server / Admin Use Only)
+    post: # Update Last Login (Authentication Server Use Only)
       $ref: paths/user/{base64Email}/lastlogin/post.yaml
   /user/{base64Email}/lock:
     post: # Lock User (Server Use Only)

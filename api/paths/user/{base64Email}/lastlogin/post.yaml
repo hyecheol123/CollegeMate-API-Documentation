@@ -1,0 +1,27 @@
+tags: 
+  - User
+summary: Update Last Login (Authentication Server Use Only)
+operationId: updateLastLogin
+description: |
+  Update last login field of user data.
+
+  If the token is missing or expired, this API would return *401 Unauthenticated*.
+
+  If the token does not belongs to the Authentication microservice, *403 Forbidden* will be thrown.
+
+  This API could be only called internally.
+  Users could not able to use this API.
+  **Only Authentication API servers could use this API**.
+security: 
+  - microserviceToken: []
+parameters: 
+  - $ref: ../../../../components/parameters/base64Email.yaml
+responses:
+  "200":
+    description: Successfully Updated
+  "401":
+    $ref: ../../../../components/responses/401.yaml
+  "403":
+    $ref: ../../../../components/responses/403.yaml
+  "404":
+    $ref: ../../../../components/responses/404.yaml
