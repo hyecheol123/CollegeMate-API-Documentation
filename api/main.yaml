@@ -73,6 +73,9 @@ paths:
   /user/{base64Email}/lock:
     post: # Lock User (Server Use Only)
       $ref: paths/user/{base64Email}/lock/post.yaml
+  /user/check-nickname:
+    get: # Verify nickname
+      $ref: paths/user/check-nickname/get.yaml
   # Notification APIs
   /notification:
     post: # Send Notification
