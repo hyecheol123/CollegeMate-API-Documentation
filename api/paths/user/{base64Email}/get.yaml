@@ -1,0 +1,97 @@
+tags:
+  - User
+summary: Get User Profile
+operationId: getUserProfile
+description: |
+  Retrieve User's Profile.
+
+  Depending on the requester, the range of information this API return will vary.
+
+  *401 Unauthenticated* will be thrown if there is no token or expired token provided.
+
+  *403 Forbidden* may occur with API requests from not allowed Origin.
+  For the mobile application, you have to send application key.
+security: 
+  - microserviceToken: []
+  - accessToken: []
+  - accessToken: []
+    applicationKey: []
+parameters: 
+  - $ref: ../../../components/parameters/base64Email.yaml
+responses: 
+  "200":
+    description: Success
+    content:
+      application/json:
+        schema:
+          type: object
+          properties: 
+            nickname:
+              type: string
+            lastLogin:
+              type: string
+              format: datetime ISO String
+            signUpDate:
+              type: string
+              format: datetime ISO String
+            nicknameChanged:
+              type: string
+              format: datetime ISO String
+            deleted:
+              type: boolean
+            deletedAt:
+              type: string
+              format: datetime ISO String
+            locked:
+              type: boolean
+            lockedDescription:
+              type: string
+            lockedAt:
+              type: string
+              format: datetime ISO String
+            major:
+              type: string
+            graduationYear:
+              type: number
+              minimum: 2015
+              maximum: 2028
+            tncVersion:
+              type: string
+          required: 
+            - nickname
+            - major
+            - graduationYear
+          additionalProperties: false
+        examples:
+          adminServer:
+            summary: Response for Admin/Server Request
+            value:
+              nickname: Bucky
+              lastLogin: "2023-05-30T14:48:00.000Z"
+              signUpDate: "2022-05-30T14:48:00.000Z"
+              nicknameChanged: "2022-05-30T14:48:00.000Z"
+              deleted: false
+              locked: false
+              major: Computer Science
+              graduationYear: 2023
+              tncVersion: v1.0.2
+          owner:
+            summary: Response for Account Owner's Request
+            value: 
+              nickname: Bucky
+              lastLogin: "2023-05-30T14:48:00.000Z"
+              nicknameChanged: "2022-05-30T14:48:00.000Z"
+              major: Computer Science
+              graduationYear: 2023
+          other:
+            summary: Response for Other User's Request
+            value: 
+              nickname: Bucky
+              major: Computer Science
+              graduationYear: 2023
+  "401":
+    $ref: ../../../components/responses/401.yaml
+  "403":
+    $ref: ../../../components/responses/403.yaml
+  "404":
+    $ref: ../../../components/responses/404.yaml

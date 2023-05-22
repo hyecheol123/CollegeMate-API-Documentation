@@ -1,0 +1,6 @@
+name: requestId
+in: path
+description: Unique ID of the OTP verification request
+required: true
+schema: 
+  type: string

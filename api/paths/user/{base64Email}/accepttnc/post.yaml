@@ -1,0 +1,49 @@
+tags: 
+  - User
+summary: Accept new Terms and Conditions
+operationId: acceptNewTNC
+description: |
+  When Terms and Condition updated, this API is used to get consent from users that they are agree with our new terms and condition.
+  Terms and condition text should be retrieved from separated API.
+
+  *409 Conflict* could be thrown if the tncVersion does not indicates the current version of terms and condition.
+
+  *401 Unauthenticated* will be thrown if there is no token or expired token provided.
+
+  *403 Forbidden* may occur with API requests from not allowed Origin.
+  For the mobile application, you have to send application key.
+  
+  *403 Forbidden* may also be thrown if the given token is not associated with the user email given in the path parameter
+security:
+  - accessToken: []
+  - accessToken: []
+    applicationKey: []
+parameters: 
+  - $ref: ../../../../components/parameters/base64Email.yaml
+requestBody: 
+  required: true
+  content:
+    application/json:
+      schema: 
+        type: object
+        properties: 
+          tncVersion:
+            type: string
+        required:
+          - tncVersion
+        example: 
+          tncVersion: "v1.0.2"
+        additionalProperties: false
+responses: 
+  "200":
+    description: Success
+  "400":
+    $ref: ../../../../components/responses/400.yaml
+  "401":
+    $ref: ../../../../components/responses/401.yaml
+  "403":
+    $ref: ../../../../components/responses/403.yaml
+  "404":
+    $ref: ../../../../components/responses/404.yaml
+  "409":
+    $ref: ../../../../components/responses/409.yaml
