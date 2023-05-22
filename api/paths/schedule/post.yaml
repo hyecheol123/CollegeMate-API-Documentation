@@ -1,0 +1,57 @@
+tags: 
+  - Schedule
+summary: Create new Schedule
+operationId: createNewSchedule
+description: |
+  Add new schedule (semester).
+
+  *401 Unauthenticated* will be thrown if there is no token or expired token provided.
+
+  *403 Forbidden* may occur with API requests from not allowed Origin.
+  For the mobile application, you have to send application key.
+
+  *409 Conflict* could be thrown if the tncVersion does not indicates the current version of terms and condition.
+security: 
+  - accessToken: []
+  - accessToken: []
+    applicationKey: []
+requestBody: 
+  required: true
+  content:
+    application/json:
+      schema: 
+        type: object
+        properties:
+          termCode:
+            type: string
+        required: 
+          - termCode
+        additionalProperties: false
+        example:
+          termCode: 1234
+responses:
+  "201":
+    description: Successfully Created
+    content:
+      application/json:
+        schema:
+          type: object
+          properties: 
+            scheduleId:
+              type: string
+          required:
+            - scheduleId
+          additionalProperties: false
+        examples:
+          scheduleCreated:
+            summary: Schedule Created
+            value:
+              scheduleId: Y29sbGVnZW1hdGVAd2lzYy5lZHUtMTIzNA
+  "400":
+    $ref: ../../components/responses/400.yaml
+  "401":
+    $ref: ../../components/responses/401.yaml
+  "403":
+    $ref: ../../components/responses/403.yaml
+  "409":
+    $ref: ../../components/responses/409.yaml
