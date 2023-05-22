@@ -96,8 +96,6 @@ paths:
       $ref: paths/schedule/{scheduleId}/event/{eventId}/delete.yaml
     patch: # Edit Event/Session
       $ref: paths/schedule/{scheduleId}/event/{eventId}/patch.yaml
-    get: # Get Session Detail
-      $ref: paths/schedule/{scheduleId}/event/{eventId}/get.yaml
   /schedule/available-semesters:
     get: # Get Available Semesters
       $ref: paths/schedule/available-semesters/get.yaml
