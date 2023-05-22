@@ -1,0 +1,29 @@
+tags: 
+  - Schedule
+summary: Delete Schedule
+operationId: deleteSchedule
+description: |
+  Delete given schedule.
+
+  Only owner of the schedule can delete the schedule.
+
+  *401 Unauthenticated* will be thrown if there is no token or expired token provided.
+
+  *403 Forbidden* may occur with API requests from not allowed Origin.
+  For the mobile application, you have to send application key.
+  This error may also be thrown if someone who are not the owner of the schedule tried to delete the schedule.
+security: 
+  - accessToken: []
+  - accessToken: []
+    refreshToken: []
+parameters:
+  - $ref: ../../../components/parameters/scheduleId.yaml
+responses: 
+  "200":
+    description: "Deleted"
+  "401":
+    $ref: ../../../components/responses/401.yaml
+  "403":
+    $ref: ../../../components/responses/403.yaml
+  "404":
+    $ref: ../../../components/responses/404.yaml
