@@ -1,0 +1,62 @@
+tags:
+  - User
+summary: Delete Account
+operationId: deleteAccount
+description: |
+  Delete Account upon user's request.
+  **Need OTP Verification** as this is may cause catastrophic result.
+
+  If the OTP Request is expired, *409 Conflict* will be thrown.
+
+  *401 Unauthenticated* will be thrown if there is no token or expired token provided.
+
+  *403 Forbidden* may occur with API requests from not allowed Origin.
+  For the mobile application, you have to send application key.
+  This error may also be thrown if the accessToken is not associated with the user indicated in base64Email parameter.
+security: 
+  - accessToken: []
+  - accessToken: []
+    applicationKey: []
+parameters: 
+  - $ref: ../../../components/parameters/base64Email.yaml
+requestBody: 
+  required: true
+  content: 
+    application/json:
+      schema: 
+        type: object
+        properties: 
+          otpRequestId:
+            type: string
+        required:
+          - otpRequestId
+        additionalProperties: false
+      example: 
+        otpRequestId: goNEu9Jqp62FVJw208466bYIhVCP5JAL0I5VmMdNmg4
+responses:
+  "200":
+    description: Deleted
+    headers:
+      Set-Cookie:
+        description: Expire Access Token
+        schema:
+          type: string
+          readOnly: true
+          example: "X-ACCESS-TOKEN=;"
+      "\0Set-Cookie":
+        description: Expire Refresh Token
+        schema:
+          type: string
+          readOnly: true
+          example: "X-REFRESH-TOKEN=;"
+  "400":
+    $ref: ../../../components/responses/400.yaml
+  "401":
+    $ref: ../../../components/responses/401.yaml
+  "403":
+    $ref: ../../../components/responses/403.yaml
+  "404":
+    $ref: ../../../components/responses/404.yaml
+  "409":
+    $ref: ../../../components/responses/409.yaml
+  

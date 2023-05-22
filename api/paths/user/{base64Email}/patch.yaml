@@ -1,0 +1,51 @@
+tags: 
+  - User
+summary: Update User Profile
+operationId: updateUserProfile
+description: |
+  Users are able to update nickname (30 days after last change / should be unique), major, and graduationYear.
+  Users should send at least one changes with the requestBody.
+
+  Duplicated nickname or nickname change request within 30 days window will cause *400 Bad Request* error.
+
+  *401 Unauthenticated* will be thrown if there is no token or expired token provided.
+
+  *403 Forbidden* may occur with API requests from not allowed Origin.
+  For the mobile application, you have to send application key.
+  This error may also be thrown if the accessToken is not associated with the user indicated in base64Email parameter.
+security: 
+  - accessToken: []
+  - accessToken: []
+    applicationKey: []
+parameters: 
+  - $ref: ../../../components/parameters/base64Email.yaml
+requestBody: 
+  required: true
+  content:
+    application/json:
+      schema:
+        type: object
+        properties:
+          nickname:
+            type: string
+          major:
+            type: string
+          graduationYear:
+            type: number
+            minimum: 2015
+            maximum: 2028
+        additionalProperties: false
+      example:
+        nickname: Bucky Badger
+        graduationYear: 2025
+responses:
+  "200":
+    description: Successfully Modified
+  "400":
+    $ref: ../../../components/responses/400.yaml
+  "401":
+    $ref: ../../../components/responses/401.yaml
+  "403":
+    $ref: ../../../components/responses/403.yaml
+  "404":
+    $ref: ../../../components/responses/404.yaml

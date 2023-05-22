@@ -1,0 +1,65 @@
+tags: 
+  - User
+summary: Create User
+operationId: createUser
+description: |
+  Create new user.
+
+  *400 Bad Request* can be thrown if nickname is used by another user.
+
+  *401 Unauthenticated* will be thrown if there is no token or expired token provided.
+
+  *403 Forbidden* may occur with API requests from not allowed Origin.
+  For the mobile application, you have to send application key.
+  
+  *403 Forbidden* may also be thrown if the given accessToken is not associated with the user email given in the requestBody.
+
+  *409 Conflict* could be thrown if the tncVersion does not indicates the current version of terms and condition.
+security:
+  - accessToken: []
+  - accessToken: []
+    applicationKey: []
+requestBody: 
+  required: true
+  content: 
+    application/json:
+      schema: 
+        type: object
+        properties: 
+          email:
+            type: string
+            format: email
+          nickname:
+            type: string
+          major:
+            type: string
+          graduationYear:
+            type: number
+            minimum: 2015
+            maximum: 2028
+          tncVersion:
+            type: string
+        required: 
+          - email
+          - nickname
+          - major
+          - graduationYear
+          - tncVersion
+        additionalProperties: false
+        example:
+          email: collegemate@wisc.edu
+          nickname: Bucky
+          major: Computer Science
+          graduationYear: 2023
+          tncVersion: 'v1.0.2'
+responses: 
+  '201':
+    description: Successfully Created
+  "400":
+    $ref: ../../components/responses/400.yaml
+  "401":
+    $ref: ../../components/responses/401.yaml
+  "403":
+    $ref: ../../components/responses/403.yaml
+  "409":
+    $ref: ../../components/responses/409.yaml

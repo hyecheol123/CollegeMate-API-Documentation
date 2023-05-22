@@ -6,6 +6,10 @@ description: |
   API used to enter and verify OTP code.
 
   Upon successful verification, for signin and signup request, new accessToken and refreshToken will be issued.
+  For signup, the token expiration time will be 10 mintues and 60 minutes, while signin request will have token alive for 10 minutes and 180 minutes (or 30 days, for mobile applicaiton, depending on the user's setting)
+
+  Also, this API will check the current accepted TNC version of user (for signin request).
+  If user need to accept new TNC, boolean flag will be sent.
   
   For signup and signin OTP request, API will not verify the token.
   However, for the resend code operation of OTP verification requests for super user permission, API will verify the refreshToken.
@@ -27,12 +31,7 @@ security:
   - refreshToken: []
     applicationKey: []
 parameters: 
-  - name: requestId
-    in: path
-    description: Unique ID of the OTP verification request
-    required: true
-    schema: 
-      type: string
+  - $ref: ../../../../../components/parameters/OTPRequestId.yaml
 requestBody:
   required: true
   content:
@@ -89,6 +88,22 @@ responses:
           type: string
           readOnly: true
           example: "X-REFRESH-TOKEN=abcdef1234; Domain=api.bshs.or.kr; Path=/auth; Secure; HttpOnly; SameSite=Strict; Expires=<Expire Date>"
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            needNewTNCAccpet:
+              type: boolean
+          additionalProperties: false
+        examples: 
+          success:
+            summary: Success / Accepted TNC up to date
+            value: {}
+          tncmodified:
+            summary: Success / New TNC check required
+            value:
+              needNewTNCAccpet: true
   "400":
     $ref: ../../../../../components/responses/400.yaml
   "401":
