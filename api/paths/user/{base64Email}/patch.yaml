@@ -3,7 +3,7 @@ tags:
 summary: Update User Profile
 operationId: updateUserProfile
 description: |
-  Users are able to update nickname (30 days after last change / should be unique), major, and year.
+  Users are able to update nickname (30 days after last change / should be unique), major, and graduationYear.
   Users should send at least one changes with the requestBody.
 
   Duplicated nickname or nickname change request within 30 days window will cause *400 Bad Request* error.
@@ -30,13 +30,14 @@ requestBody:
             type: string
           major:
             type: string
-          year:
-            type: string
-            enum: ['Freshmen (1)', 'Sophomore (2)', 'Junior (3)', 'Senior (4)', 'Super Senior (5+)']
+          graduationYear:
+            type: number
+            minimum: 2015
+            maximum: 2028
         additionalProperties: false
       example:
         nickname: Bucky Badger
-        year: 'Super Senior (5+)'
+        graduationYear: 2025
 responses:
   "200":
     description: Successfully Modified

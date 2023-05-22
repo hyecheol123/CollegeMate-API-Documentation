@@ -51,15 +51,16 @@ responses:
               format: datetime ISO String
             major:
               type: string
-            year:
-              type: string
-              enum: ['Freshmen (1)', 'Sophomore (2)', 'Junior (3)', 'Senior (4)', 'Super Senior (5+)']
+            graduationYear:
+              type: number
+              minimum: 2015
+              maximum: 2028
             tncVersion:
               type: string
           required: 
             - nickname
             - major
-            - year
+            - graduationYear
           additionalProperties: false
         examples:
           adminServer:
@@ -72,7 +73,7 @@ responses:
               deleted: false
               locked: false
               major: Computer Science
-              year: Senior (4)
+              graduationYear: 2023
               tncVersion: v1.0.2
           owner:
             summary: Response for Account Owner's Request
@@ -81,13 +82,13 @@ responses:
               lastLogin: "2023-05-30T14:48:00.000Z"
               nicknameChanged: "2022-05-30T14:48:00.000Z"
               major: Computer Science
-              year: Senior (4)
+              graduationYear: 2023
           other:
             summary: Response for Other User's Request
             value: 
               nickname: Bucky
               major: Computer Science
-              year: Senior (4)
+              graduationYear: 2023
   "401":
     $ref: ../../../components/responses/401.yaml
   "403":

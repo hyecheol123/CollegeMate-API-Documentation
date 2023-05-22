@@ -33,23 +33,24 @@ requestBody:
             type: string
           major:
             type: string
-          year:
-            type: string
-            enum: ['Freshmen (1)', 'Sophomore (2)', 'Junior (3)', 'Senior (4)', 'Super Senior (5+)']
+          graduationYear:
+            type: number
+            minimum: 2015
+            maximum: 2028
           tncVersion:
             type: string
         required: 
           - email
           - nickname
           - major
-          - year
+          - graduationYear
           - tncVersion
         additionalProperties: false
         example:
           email: collegemate@wisc.edu
           nickname: Bucky
           major: Computer Science
-          year: Senior (4)
+          graduationYear: 2023
           tncVersion: 'v1.0.2'
 responses: 
   '201':
