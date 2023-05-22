@@ -80,9 +80,9 @@ paths:
   /schedule:
     post: # Create new Schedule
       $ref: paths/schedule/post.yaml
-  /schedule/list:
+  /schedule/{base64Email}/list:
     get: # Get Schedule List
-      $ref: paths/schedule/list/get.yaml
+      $ref: paths/schedule/{base64Email}/list/get.yaml
   /schedule/{scheduleId}:
     get: # Get Schedule Detail
       $ref: paths/schedule/{scheduleId}/get.yaml

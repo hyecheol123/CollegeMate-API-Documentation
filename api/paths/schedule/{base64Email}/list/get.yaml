@@ -1,0 +1,46 @@
+tags:
+  - Schedule
+summary: Get Schedule List
+operationId: getScheduleList
+description: |
+  Retrieve list of schedule associated with the user idenfied by the given email address (base64urlsafe encoded).
+
+  Only the onwer of the account or friends of the account owner can retrieve the list of schedule.
+
+  *401 Unauthenticated* will be thrown if there is no token or expired token provided.
+
+  *403 Forbidden* may occur with API requests from not allowed Origin.
+  For the mobile application, you have to send application key.
+  This error may also be thrown if someone who are not a friend with the account owner tried to access the list of schedule.
+security:
+  - accessToken: []
+  - accessToken: []
+    applicationKey: []
+parameters:
+  - $ref: ../../../../components/parameters/base64Email.yaml
+responses: 
+  "200":
+    description: Success
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            scheduleIds:
+              type: array
+              items:
+                type: string
+          required:
+            - scheduleIds
+          additionalProperties: false
+        example: 
+          scheduleIds:
+            - Y29sbGVnZW1hdGVAd2lzYy5lZHUtMTIzNA
+            - Y29sbGVnZW1hdGUud2lzYy5lZHUtMTIzNg
+            - Y29sbGVnZW1hdGUud2lzYy5lZHUtMTIwNA
+  "401":
+    $ref: ../../../../components/responses/401.yaml
+  "403":
+    $ref: ../../../../components/responses/403.yaml
+  "404":
+    $ref: ../../../../components/responses/404.yaml
