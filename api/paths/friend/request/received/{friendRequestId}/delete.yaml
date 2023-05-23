@@ -7,7 +7,10 @@ description: |
 
   *401 Unauthenticated* will be thrown if there is no token or expired token provided.
 
-  *403 Forbidden* may also be thrown if the given accessToken is not associated with the user email given in the requestBody.
+  *403 Forbidden* may also occur with API requests from not allowed Origin.
+  For the mobile application, you have to send application key.
+
+  *403 Forbidden* may also be thrown if the friendRequestId is not belongs to the user called this API.
 security:
   - accessToken: []
   - accessToken: []
