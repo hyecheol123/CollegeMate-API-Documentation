@@ -51,6 +51,6 @@ responses:
                 - requestId: "adsjbzvxn91fdsa"
                   to: "dalcmap@wisc.edu"
   "401":
-    $ref: ../../../../../components/responses/401.yaml
+    $ref: ../../../../../../components/responses/401.yaml
   "403":
-    $ref: ../../../../../components/responses/403.yaml
+    $ref: ../../../../../../components/responses/403.yaml
