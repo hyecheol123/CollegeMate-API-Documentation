@@ -27,8 +27,10 @@ requestBody:
       example: 
         "shan258@wisc.edu"
 responses: 
-  "200":
+  "201":
     description: Successfully Sent a Friend Request
+  "400":
+    $ref: ../../../components/responses/400.yaml
   "401":
     $ref: ../../../components/responses/401.yaml
   "403":
