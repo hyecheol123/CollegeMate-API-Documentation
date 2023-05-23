@@ -1,0 +1,7 @@
+name: base64TargetEmail
+in: path
+description: Base64UrlSafe-encoded User Email associated with the target account
+required: true
+schema:
+  type: string
+  format: email
