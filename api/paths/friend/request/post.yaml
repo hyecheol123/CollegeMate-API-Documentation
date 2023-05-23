@@ -9,10 +9,10 @@ description: |
 
   *403 Forbidden* may also occur with API requests from not allowed Origin.
   For the mobile application, you have to send application key.
-  
-  *403 Forbidden* may also be thrown if the given accessToken is not associated with the user email given in the requestBody.
 
   *404 Not Found* will be thrown if the target user is not found.
+
+  *409 Conflict* will be thrown if the target user is already a friend.
 security:
   - accessToken: []
   - accessToken: []
@@ -22,10 +22,16 @@ requestBody:
   content:
     application/json:
       schema: 
-        type: string
-        format: email
+        type: object
+        properties:
+          targetEmail:
+            type: string
+            format: email
+        required: 
+          - targetEmail
+        additionalProperties: false
       example: 
-        "shan258@wisc.edu"
+        targetEmail: "shan258@wisc.edu"
 responses: 
   "201":
     description: Successfully Sent a Friend Request
@@ -37,3 +43,5 @@ responses:
     $ref: ../../../components/responses/403.yaml
   "404":
     $ref: ../../../components/responses/404.yaml
+  "409":
+    $ref: ../../../components/responses/409.yaml
