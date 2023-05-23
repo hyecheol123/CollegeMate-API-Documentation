@@ -9,8 +9,6 @@ description: |
 
   *403 Forbidden* may also occur with API requests from not allowed Origin.
   For the mobile application, you have to send application key.
-  
-  *403 Forbidden* may also be thrown if the given accessToken is not associated with the user email given in the requestBody.
 security:
   - accessToken: []
   - accessToken: []
@@ -26,18 +24,45 @@ responses:
             friendList:
               type: array
               items:
-                type: string
+                type: object
+                properties: 
+                  nickname:
+                    type: string
+                  email:
+                    type: string
+                    format: email
+                  major:
+                    type: string
+                  graduationYear:
+                    type: integer
+                    minimum: 2015
+                    maximum: 2028
+                required: 
+                  - nickname
+                  - email
+                  - major
+                  - graduationYear
+                additionalProperties: false
           additionalProperties: false
+          required: 
+            - friendList
         examples: 
           success:
             summary: Response on successful request
             value: 
               friendList:
-                - "shan258@wisc.edu"
-                - "dkim01@wisc.edu"
-                - "jjang43@wisc.edu"
-                - "jkim931@wisc.edu"
-                - "yju123@wisc.edu"
+                - email: "shan258@wisc.edu"
+                  nickname: Steve
+                  major: Computer Sciences
+                  graduationYear: 2024
+                - email: "dkim01@wisc.edu"
+                  nickname: DickDick
+                  major: Computer Science
+                  graduationYear: 2023
+                - email: "jjang43@wisc.edu"
+                  nickname: WhoAMI
+                  major: Finance
+                  graduationYear: 2026
   "401":
     $ref: ../../components/responses/401.yaml
   "403":
