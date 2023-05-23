@@ -102,9 +102,9 @@ paths:
   /schedule/course: 
     get: # Course Search
       $ref: paths/schedule/course/get.yaml
-  /schedule/course-list-update:
-    post: # Update Course List (Server Use Only)
-      $ref: paths/schedule/course-list-update/post.yaml
+  /schedule/course-list/{termCode}/update:
+    post: # Update Course List (Admin Use Only)
+      $ref: paths/schedule/course-list/{termCode}/update/post.yaml
   # Notification APIs
   /notification:
     post: # Send Notification
