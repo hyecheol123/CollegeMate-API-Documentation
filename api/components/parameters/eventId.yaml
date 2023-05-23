@@ -1,0 +1,6 @@
+name: eventId
+in: path
+description: id of event or class session in the schedule
+required: true
+schema:
+  type: string
