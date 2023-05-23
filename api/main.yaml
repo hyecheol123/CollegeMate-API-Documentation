@@ -90,10 +90,11 @@ paths:
     get: # Get Received Friend Request List
       $ref: paths/friend/request/received/get.yaml
   /friend/request/received/{friendRequestId}:
-    post: # Accept Friend Request
-      $ref: paths/friend/request/received/{friendRequestId}/post.yaml
     delete: # Reject Friend Request
       $ref: paths/friend/request/received/{friendRequestId}/delete.yaml
+  /friend/request/received/{friendRequestId}/accept:
+    post: # Accept Friend Request
+      $ref: paths/friend/request/received/{friendRequestId}/accept/post.yaml
   /friend/request/sent:
     get: # Get Sent Friend Request List
       $ref: paths/friend/request/sent/get.yaml

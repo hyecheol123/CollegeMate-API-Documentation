@@ -16,13 +16,13 @@ security:
   - accessToken: []
     applicationKey: []
 parameters: 
-  - $ref: ../../../../../components/parameters/friendRequestId.yaml
+  - $ref: ../../../../../../components/parameters/friendRequestId.yaml
 responses: 
   "200":
     description: Successfully Rejected a Friend Request
   "401":
-    $ref: ../../../../../components/responses/401.yaml
+    $ref: ../../../../../../components/responses/401.yaml
   "403":
-    $ref: ../../../../../components/responses/403.yaml
+    $ref: ../../../../../../components/responses/403.yaml
   "404":
-    $ref: ../../../../../components/responses/404.yaml
+    $ref: ../../../../../../components/responses/404.yaml
