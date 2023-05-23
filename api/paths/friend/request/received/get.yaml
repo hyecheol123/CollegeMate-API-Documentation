@@ -9,11 +9,12 @@ description: |
 
   *403 Forbidden* may also occur with API requests from not allowed Origin.
   For the mobile application, you have to send application key.
+
+  *403 Forbidden* may also be thrown if the given accessToken is not associated with the user email given in the requestBody.
 security:
-  - {}
-  - applicationKey: []
-parameters: 
-  - $ref: ../../../../../components/parameters/base64Email.yaml
+  - accessToken: []
+  - accessToken: []
+    applicationKey: []
 responses: 
   "200":
     description: Success
@@ -51,6 +52,6 @@ responses:
                 - requestId: "adsjbzvxn91fdsa"
                   from: "dalcmap@wisc.edu"
   "401":
-    $ref: ../../../../../components/responses/401.yaml
+    $ref: ../../../../components/responses/401.yaml
   "403":
-    $ref: ../../../../../components/responses/403.yaml
+    $ref: ../../../../components/responses/403.yaml

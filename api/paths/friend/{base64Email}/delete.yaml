@@ -10,19 +10,21 @@ description: |
   *403 Forbidden* may also occur with API requests from not allowed Origin.
   For the mobile application, you have to send application key.
 
+  *403 Forbidden* may also be thrown if the given accessToken is not associated with the user email given in the requestBody.
+
   *404 Not Found* will be thrown if the target user is not found.
 security:
-  - {}
-  - applicationKey: []
+  - accessToken: []
+  - accessToken: []
+    applicationKey: []
 parameters: 
-  - $ref: ../../../../components/parameters/base64Email.yaml
-  - $ref: ../../../../components/parameters/base64TargetEmail.yaml
+  - $ref: ../../../components/parameters/base64Email.yaml
 responses: 
   "200":
     description: Successfully Unfriended
   "401":
-    $ref: ../../../../components/responses/401.yaml
+    $ref: ../../../components/responses/401.yaml
   "403":
-    $ref: ../../../../components/responses/403.yaml
+    $ref: ../../../components/responses/403.yaml
   "404":
-    $ref: ../../../../components/responses/404.yaml
+    $ref: ../../../components/responses/404.yaml

@@ -77,29 +77,29 @@ paths:
     get: # Verify nickname
       $ref: paths/user/check-nickname/get.yaml
   # Friend APIs
-  /friend/{base64Email}/list:
+  /friend:
     get: # Get Friend List
-      $ref: paths/friend/{base64Email}/list/get.yaml
-  /friend/{base64Email}/request/received:
-    get: # Get Received Friend Request List
-      $ref: paths/friend/{base64Email}/request/received/get.yaml
-  /friend/{base64Email}/request/sent/list:
-    get: # Get Sent Friend Request List
-      $ref: paths/friend/{base64Email}/request/sent/list/get.yaml
-  /friend/{base64Email}/{base64TargetEmail}:
+      $ref: paths/friend/get.yaml
+  /friend/{base64Email}:
     delete: # Unfriend
-      $ref: paths/friend/{base64Email}/{base64TargetEmail}/delete.yaml
-  /friend/{base64Email}/{base64TargetEmail}/request/received:
-    post: # Accept Friend Request
-      $ref: paths/friend/{base64Email}/{base64TargetEmail}/request/received/post.yaml
-    delete: # Reject Friend Request
-      $ref: paths/friend/{base64Email}/{base64TargetEmail}/request/received/delete.yaml
-  /friend/{base64Email}/{base64TargetEmail}/request/sent:
+      $ref: paths/friend/{base64Email}/delete.yaml
+  /friend/request:
     post: # Send Friend Request
-      $ref: paths/friend/{base64Email}/{base64TargetEmail}/request/sent/post.yaml
+      $ref: paths/friend/request/post.yaml
+  /friend/request/received:
+    get: # Get Received Friend Request List
+      $ref: paths/friend/request/received/get.yaml
+  /friend/request/received/{friendRequestId}:
+    post: # Accept Friend Request
+      $ref: paths/friend/request/received/{friendRequestId}/post.yaml
+    delete: # Reject Friend Request
+      $ref: paths/friend/request/received/{friendRequestId}/delete.yaml
+  /friend/request/sent:
+    get: # Get Sent Friend Request List
+      $ref: paths/friend/request/sent/get.yaml
+  /friend/request/sent/{friendRequestId}:
     delete: # Cancel sent Friend Request
-      $ref: paths/friend/{base64Email}/{base64TargetEmail}/request/sent/delete.yaml
-
+      $ref: paths/friend/request/sent/{friendRequestId}/delete.yaml
   # Notification APIs
   /notification:
     post: # Send Notification
