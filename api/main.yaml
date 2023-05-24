@@ -29,7 +29,7 @@ tags:
   - name: Miscellaneous
     description: APIs for other static data, including general application data.
 servers:
-  - url: "https://tbd.app"
+  - url: "https://collegemate.app/api"
 paths:
   # Authentication APIs
   /auth/request:
