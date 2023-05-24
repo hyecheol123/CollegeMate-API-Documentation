@@ -1,0 +1,293 @@
+tags:
+  - Schedule
+summary: Course Search
+operationId: courseSearch
+description: |
+  Provide either full course name (e.g., COMPUTER SCIENCES 200) or course name (e.g., COMP SCI 200) with termCode to retrieve course and associated sessions information.
+
+  No need of authentication.  
+  However, *403 Forbidden* may occur with API requests from not allowed Origin.
+  For the mobile application, you have to send application key.
+security:
+  - {}
+  - applicationKey: []
+requestBody: 
+  required: true
+  content: 
+    application/json:
+      schema: 
+        type: object
+        properties: 
+          searchTerm:
+            type: string
+          termCode:
+            type: string
+        required: 
+          - searchTerm
+          - termCode
+        additionalProperties: false
+      example: 
+        searchTerm: MUSIC 113
+        termCode: "1234"
+responses: 
+  "200":
+    description: Search Result
+    content: 
+      application/json:
+        schema: 
+          type: object
+          properties: 
+            found:
+              type: boolean
+            result:
+              type: object
+              properties: 
+                courseId:
+                  type: string
+                courseName:
+                  type: string
+                description:
+                  type: string
+                fullCourseName:
+                  type: string
+                title:
+                  type: string
+                sessionList:
+                  type: array
+                  items:
+                    type: object
+                    properties: 
+                      id:
+                        type: string
+                      sessionId:
+                        type: string
+                      meetings:
+                        type: array
+                        items:
+                          type: object
+                          properties: 
+                            buildingName:
+                              type: string
+                            room:
+                              type: string
+                            meetingDaysList:
+                              type: array
+                              items:
+                                type: string
+                                enum:
+                                  - "MONDAY"
+                                  - "TUESDAY"
+                                  - "WEDNESDAY"
+                                  - "THURSDAY"
+                                  - "FRIDAY"
+                                  - "SATURDAY"
+                                  - "SUNDAY"
+                              minItems: 1
+                              maxItems: 7
+                            meetingType:
+                              type: string
+                            startTime:
+                              type: object
+                              properties: 
+                                month:
+                                  type: integer
+                                  minimum: 1
+                                  maximum: 12
+                                day:
+                                  type: integer
+                                  minimum: 1
+                                  maximum: 31
+                                hour:
+                                  type: integer
+                                  minimum: 0
+                                  maximum: 23
+                                minute:
+                                  type: integer
+                                  minimum: 0
+                                  maximum: 59
+                              required:
+                                - month
+                                - day
+                              additionalProperties: false
+                            endTime:
+                              type: object
+                              properties: 
+                                month:
+                                  type: integer
+                                  minimum: 1
+                                  maximum: 12
+                                day:
+                                  type: integer
+                                  minimum: 1
+                                  maximum: 31
+                                hour:
+                                  type: integer
+                                  minimum: 0
+                                  maximum: 23
+                                minute:
+                                  type: integer
+                                  minimum: 0
+                                  maximum: 59
+                              required:
+                                - month
+                                - day
+                              additionalProperties: false
+                            instructors:
+                              type: array
+                              items:
+                                type: object
+                                properties: 
+                                  campusId:
+                                    type: string
+                                  email:
+                                    type: string 
+                                    format: email
+                                  name:
+                                    type: object
+                                    properties: 
+                                      first:
+                                        type: string
+                                      middle:
+                                        type: string
+                                      last:
+                                        type: string
+                                    required:
+                                      - first
+                                      - last
+                                    additionalProperties: false
+                                required: 
+                                  - email
+                                  - name
+                                additionalProperties: false
+                          required:
+                            - startTime
+                            - endTime
+                            - meetingType
+                            - instructors
+                          additionalProperties: false
+                      credit:
+                        type: number
+                        minimum: 0
+                      isAsyncronous:
+                        type: boolean
+                      onlineOnly:
+                        type: boolean
+                      topic:
+                        type: string
+                    required: 
+                      - id
+                      - sessionId
+                      - meetings
+                      - credit
+                      - isAsyncronous
+                      - onlineOnly
+                    additionalProperties: false
+              required: 
+                - courseId
+                - courseName
+                - description
+                - fullCourseName
+                - title
+                - sessionList
+          required: 
+            - found
+          additionalProperties: false
+        examples: 
+          found:
+            summary: Course Found
+            value: 
+              found: true
+              result:
+                courseId: "012921"
+                courseName: "MUSIC 113"
+                description: "Descriptive lectures on chamber music with performances by instructor and others."
+                fullCourseName: "MUSIC 113"
+                title: "Music in Performance"
+                sessionList:
+                  - id: "012921-1234-19416"
+                    sessionId: "19416"
+                    meetings:
+                      - buildingName: Mosse Humanities Building
+                        room: "2340"
+                        meetingDaysList:
+                          - WEDNESDAY
+                        meetingType: "LEC"
+                        startTime:
+                          month: 1
+                          day: 25
+                          hour: 13
+                          minute: 20
+                        endTime:
+                          month: 5
+                          day: 4
+                          hour: 14
+                          minute: 10
+                        instructors:
+                          - email: wienholts@chem.wisc.edu
+                            name:
+                              first: Johanna
+                              last: Wienholts
+                    credit: 1
+                    isAsyncronous: false
+                    onlineOnly: false
+                  - id: "012921-1234-21120"
+                    sessionId: "21120"
+                    meetings:
+                      - buildingName: Mosse Humanities Building
+                        room: "2340"
+                        meetingDaysList:
+                          - MONDAY
+                        meetingType: "LEC"
+                        startTime:
+                          month: 1
+                          day: 25
+                          hour: 13
+                          minute: 20
+                        endTime:
+                          month: 5
+                          day: 4
+                          hour: 14
+                          minute: 10
+                        instructors:
+                          - email: mrkoester@chem.wisc.edu
+                            name:
+                              first: Matthew
+                              last: Koester
+                    credit: 1
+                    isAsyncronous: false
+                    onlineOnly: false
+                  - id: "012921-1234-13897"
+                    sessionId: "13897"
+                    meetings:
+                      - buildingName: Mosse Humanities Building
+                        room: "2340"
+                        meetingDaysList:
+                          - MONDAY
+                        meetingType: "LEC"
+                        startTime:
+                          month: 1
+                          day: 25
+                          hour: 13
+                          minute: 20
+                        endTime:
+                          month: 5
+                          day: 4
+                          hour: 14
+                          minute: 10
+                        instructors:
+                          - campusId: "9029054112"
+                            email: tcurry@chem.wisc.edu
+                            name:
+                              first: Tom
+                              last: Curry
+                    credit: 1
+                    isAsyncronous: false
+                    onlineOnly: false
+          notFound:
+            summary: Course Not Found
+            value: 
+              found: false
+  "400":
+    $ref: ../../../components/responses/400.yaml
+  "403":
+    $ref: ../../../components/responses/403.yaml

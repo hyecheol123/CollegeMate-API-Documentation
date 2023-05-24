@@ -1,0 +1,33 @@
+tags: 
+  - Schedule
+summary: Remove Event/Session
+operationId: removeEvent
+description: |
+  Delete event or class sessoin from the schedule.
+
+  Only owner of the schedule can delete an event or session.
+
+  To delete a session, user should provide the sessionId as the eventId.
+  To delete a event, user should provide the eventId.
+
+  *401 Unauthenticated* will be thrown if there is no token or expired token provided.
+
+  *403 Forbidden* may occur with API requests from not allowed Origin.
+  For the mobile application, you have to send application key.
+  This error may also be thrown if someone who are not the owner of the schedule tried to delete an event/session from the schedule.
+security: 
+  - accessToken: []
+  - accessToken: []
+    refreshToken: []
+parameters:
+  - $ref: ../../../../../components/parameters/scheduleId.yaml
+  - $ref: ../../../../../components/parameters/eventId.yaml
+responses: 
+  "200":
+    description: "Successfully Deleted"
+  "401":
+    $ref: ../../../../../components/responses/401.yaml
+  "403":
+    $ref: ../../../../../components/responses/403.yaml
+  "404":
+    $ref: ../../../../../components/responses/404.yaml

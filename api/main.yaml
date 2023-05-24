@@ -101,6 +101,35 @@ paths:
   /friend/request/sent/{friendRequestId}:
     delete: # Cancel sent Friend Request
       $ref: paths/friend/request/sent/{friendRequestId}/delete.yaml
+  # Schedule APIs
+  /schedule:
+    post: # Create new Schedule
+      $ref: paths/schedule/post.yaml
+  /schedule/{base64Email}/list:
+    get: # Get Schedule List
+      $ref: paths/schedule/{base64Email}/list/get.yaml
+  /schedule/{scheduleId}:
+    get: # Get Schedule Detail
+      $ref: paths/schedule/{scheduleId}/get.yaml
+    delete: # Delete Schedule
+      $ref: paths/schedule/{scheduleId}/delete.yaml
+  /schedule/{scheduleId}/event:
+    post: # Add Event/Session
+      $ref: paths/schedule/{scheduleId}/event/post.yaml
+  /schedule/{scheduleId}/event/{eventId}:
+    delete: # Remove Event/Session
+      $ref: paths/schedule/{scheduleId}/event/{eventId}/delete.yaml
+    patch: # Edit Event/Session
+      $ref: paths/schedule/{scheduleId}/event/{eventId}/patch.yaml
+  /schedule/available-semesters:
+    get: # Get Available Semesters
+      $ref: paths/schedule/available-semesters/get.yaml
+  /schedule/course: 
+    get: # Course Search
+      $ref: paths/schedule/course/get.yaml
+  /schedule/course-list/{termCode}/update:
+    post: # Update Course List (Admin Use Only)
+      $ref: paths/schedule/course-list/{termCode}/update/post.yaml
   # Notification APIs
   /notification:
     post: # Send Notification

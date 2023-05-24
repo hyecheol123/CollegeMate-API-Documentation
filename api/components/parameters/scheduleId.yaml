@@ -1,0 +1,6 @@
+name: scheduleId
+in: path
+description: scheduleId indicating specific schedule entry
+required: true
+schema:
+  type: string

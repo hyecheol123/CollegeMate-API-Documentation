@@ -1,0 +1,138 @@
+tags: 
+  - Schedule
+summary: Edit Event/Session
+operationId: editEvent
+description: |
+  Edit event or class session information of the schedule.
+
+  Only owner of the schedule can edit the event or session.
+
+  User can only edit colorCode of the course session.
+  User can edit title, location, meetingDaysList, startTime, endTime, memo, and colorCode of the event.
+  Send only the modified information.
+
+  *401 Unauthenticated* will be thrown if there is no token or expired token provided.
+
+  *403 Forbidden* may occur with API requests from not allowed Origin.
+  For the mobile application, you have to send application key.
+  This error may also be thrown if someone who are not the owner of the schedule tried to edit event/session.
+
+  If the modification lead conflicting schedule, *409 Conflict* may occur.
+security: 
+  - accessToken: []
+  - accessToken: []
+    refreshToken: []
+parameters:
+  - $ref: ../../../../../components/parameters/scheduleId.yaml
+  - $ref: ../../../../../components/parameters/eventId.yaml
+requestBody: 
+  required: true
+  content:
+    application/json:
+      schema:
+        type: object
+        properties:
+          eventType:
+            type: string
+            enum:
+              - event
+              - session
+          sessionId:
+            type: string
+          title:
+            type: string
+          location:
+            type: string
+          meetingDaysList:
+            type: array
+            items:
+              type: string
+              enum:
+                - "MONDAY"
+                - "TUESDAY"
+                - "WEDNESDAY"
+                - "THURSDAY"
+                - "FRIDAY"
+                - "SATURDAY"
+                - "SUNDAY"
+            minItems: 1
+            maxItems: 7
+          startTime: 
+            type: object
+            properties: 
+              month:
+                type: integer
+                minimum: 1
+                maximum: 12
+              day:
+                type: integer
+                minimum: 1
+                maximum: 31
+              hour:
+                type: integer
+                minimum: 0
+                maximum: 23
+              minute:
+                type: integer
+                minimum: 0
+                maximum: 59
+            required:
+              - month
+              - day
+              - hour
+              - minute
+            additionalProperties: false
+          endTime: 
+            type: object
+            properties: 
+              month:
+                type: integer
+                minimum: 1
+                maximum: 12
+              day:
+                type: integer
+                minimum: 1
+                maximum: 31
+              hour:
+                type: integer
+                minimum: 0
+                maximum: 23
+              minute:
+                type: integer
+                minimum: 0
+                maximum: 59
+            required:
+              - month
+              - day
+              - hour
+              - minute
+            additionalProperties: false
+          memo:
+            type: string
+          colorCode:
+            type: integer
+            minimum: 0
+            maximum: 15
+        required: 
+          - eventType
+        additionalProperties: false
+      example:
+        eventType: "event"
+        meetingDaysList:
+          - MONDAY
+          - FRIDAY
+          - SATURDAY
+        colorCode: 12
+responses: 
+  "200":
+    description: "Successfully Modified"
+  "400":
+    $ref: ../../../../../components/responses/400.yaml
+  "401":
+    $ref: ../../../../../components/responses/401.yaml
+  "403":
+    $ref: ../../../../../components/responses/403.yaml
+  "404":
+    $ref: ../../../../../components/responses/404.yaml
+  "409":
+    $ref: ../../../../../components/responses/409.yaml

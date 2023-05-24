@@ -1,0 +1,49 @@
+tags: 
+  - Schedule
+summary: Update Course List (Admin Use Only)
+operationId: updateCourseList
+description: |
+  Update course list of given term by calling this API.
+
+  Note that this operation takes a long time, so once the request has been posted, it will get *202 Accepted* response.
+  Without a boolean tag to initate force update, this API will only be called once in 12 hours.
+  Any requests (except for those with force update tag) that operates within 12 hours from the previous update will get *409 Conflict* error.
+
+  If the token is missing or expired, this API would return *401 Unauthenticated*.
+
+  If the token does not belongs to the microservices, *403 Forbidden* will be thrown.
+
+  This API could be only called internally.
+  Users could not able to use this API.
+  **Only Admin could use this API**.
+security: 
+  - microserviceToken: []
+parameters: 
+  - $ref: ../../../../../components/parameters/termCode.yaml
+requestBody: 
+  required: false
+  content: 
+    application/json:
+      schema: 
+        type: object
+        properties: 
+          forceUpdate:
+            type: boolean
+        required: 
+          - forceUpdate
+        additionalProperties: false
+      example: 
+        forceUpdate: true
+responses:
+  "202":
+    description: Request Accepted
+  "400": 
+    $ref: ../../../../../components/responses/400.yaml
+  "401":
+    $ref: ../../../../../components/responses/401.yaml
+  "403":
+    $ref: ../../../../../components/responses/403.yaml
+  "404":
+    $ref: ../../../../../components/responses/404.yaml
+  "409":
+    $ref: ../../../../../components/responses/409.yaml

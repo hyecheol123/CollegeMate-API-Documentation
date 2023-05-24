@@ -1,0 +1,580 @@
+tags:
+  - Schedule
+summary: Get Schedule Detail
+operationId: getScheduleDetail
+description: |
+  Retrieve the detail of given schedule.
+
+  Only owner and friends of owner could retrieve the schedule detail.
+
+  *401 Unauthenticated* will be thrown if there is no token or expired token provided.
+
+  *403 Forbidden* may occur with API requests from not allowed Origin.
+  For the mobile application, you have to send application key.
+  This error may also be thrown if someone who are not a friend with the account owner tried to access the list of schedule.
+security: 
+  - accessToken: []
+  - accessToken: []
+    refreshToken: []
+parameters:
+  - $ref: ../../../components/parameters/scheduleId.yaml
+responses:
+  "200":
+    description: Success
+    content: 
+      application/json:
+        schema:
+          type: object
+          properties:
+            email:
+              type: string
+              format: email 
+            termCode:
+              type: string
+            sessionList:
+              type: array
+              items: 
+                type: object
+                properties:
+                  id:
+                    type: string
+                  courseId:
+                    type: string
+                  termCode:
+                    type: string
+                  sessionId:
+                    type: string
+                  courseName:
+                    type: string
+                  description:
+                    type: string
+                  fullCourseName:
+                    type: string
+                  title:
+                    type: string
+                  meetings:
+                    type: array
+                    items:
+                      type: object
+                      properties: 
+                        buildingName:
+                          type: string
+                        room:
+                          type: string
+                        meetingDaysList:
+                          type: array
+                          items:
+                            type: string
+                            enum:
+                              - "MONDAY"
+                              - "TUESDAY"
+                              - "WEDNESDAY"
+                              - "THURSDAY"
+                              - "FRIDAY"
+                              - "SATURDAY"
+                              - "SUNDAY"
+                          minItems: 1
+                          maxItems: 7
+                        meetingType:
+                          type: string
+                        startTime:
+                          type: object
+                          properties: 
+                            month:
+                              type: integer
+                              minimum: 1
+                              maximum: 12
+                            day:
+                              type: integer
+                              minimum: 1
+                              maximum: 31
+                            hour:
+                              type: integer
+                              minimum: 0
+                              maximum: 23
+                            minute:
+                              type: integer
+                              minimum: 0
+                              maximum: 59
+                          required:
+                            - month
+                            - day
+                          additionalProperties: false
+                        endTime:
+                          type: object
+                          properties: 
+                            month:
+                              type: integer
+                              minimum: 1
+                              maximum: 12
+                            day:
+                              type: integer
+                              minimum: 1
+                              maximum: 31
+                            hour:
+                              type: integer
+                              minimum: 0
+                              maximum: 23
+                            minute:
+                              type: integer
+                              minimum: 0
+                              maximum: 59
+                          required:
+                            - month
+                            - day
+                          additionalProperties: false
+                        instructors:
+                          type: array
+                          items:
+                            type: object
+                            properties: 
+                              campusId:
+                                type: string
+                              email:
+                                type: string 
+                                format: email
+                              name:
+                                type: object
+                                properties: 
+                                  first:
+                                    type: string
+                                  middle:
+                                    type: string
+                                  last:
+                                    type: string
+                                required:
+                                  - first
+                                  - last
+                                additionalProperties: false
+                            required: 
+                              - email
+                              - name
+                            additionalProperties: false
+                      required:
+                        - startTime
+                        - endTime
+                        - meetingType
+                        - instructors
+                      additionalProperties: false
+                  credit:
+                    type: number
+                    minimum: 0
+                  isAsyncronous:
+                    type: boolean
+                  onlineOnly:
+                    type: boolean
+                  topic:
+                    type: string
+                  colorCode:
+                    type: integer
+                    minimum: 0
+                    maximum: 15
+                required: 
+                  - id
+                  - courseId
+                  - termCode
+                  - sessionId
+                  - courseName
+                  - description
+                  - fullCourseName
+                  - title
+                  - meetings
+                  - credit
+                  - isAsyncronous
+                  - onlineOnly
+                  - colorCode
+                additionalProperties: false
+            eventList:
+              type: array
+              items: 
+                type: object
+                properties: 
+                  id:
+                    type: string
+                  title:
+                    type: string
+                  location:
+                    type: string
+                  meetingDaysList:
+                    type: array
+                    items:
+                      type: string
+                      enum:
+                        - "MONDAY"
+                        - "TUESDAY"
+                        - "WEDNESDAY"
+                        - "THURSDAY"
+                        - "FRIDAY"
+                        - "SATURDAY"
+                        - "SUNDAY"
+                    minItems: 1
+                    maxItems: 7
+                  startTime:
+                    type: object
+                    properties: 
+                      month:
+                        type: integer
+                        minimum: 1
+                        maximum: 12
+                      day:
+                        type: integer
+                        minimum: 1
+                        maximum: 31
+                      hour:
+                        type: integer
+                        minimum: 0
+                        maximum: 23
+                      minute:
+                        type: integer
+                        minimum: 0
+                        maximum: 59
+                    required:
+                      - month
+                      - day
+                      - hour
+                      - minute
+                    additionalProperties: false
+                  endTime:
+                    type: object
+                    properties: 
+                      month:
+                        type: integer
+                        minimum: 1
+                        maximum: 12
+                      day:
+                        type: integer
+                        minimum: 1
+                        maximum: 31
+                      hour:
+                        type: integer
+                        minimum: 0
+                        maximum: 23
+                      minute:
+                        type: integer
+                        minimum: 0
+                        maximum: 59
+                    required:
+                      - month
+                      - day
+                      - hour
+                      - minute
+                    additionalProperties: false
+                  memo:
+                    type: string
+                  colorCode:
+                    type: integer
+                    minimum: 0
+                    maximum: 15
+                required: 
+                  - id
+                  - title
+                  - meetingDaysList
+                  - startTime
+                  - endTime
+                  - colorCode
+                additionalProperties: false
+          required: 
+            - email
+            - termCode
+            - sessionList
+            - eventList
+          additionalProperties: false
+        example:
+          email: "collegemate@wisc.edu"
+          termCode: "1234"
+          sessionList:
+            - id: '002755-1234-31311'
+              courseId: "002755"
+              termCode: "1234"
+              sessionId: "31311"
+              courseName: "CHEM 109"
+              description: "Accelerated coverage of topics in general chemistry, including introduction to laboratory techniques. Topics include atomic and molecular structure, chemical equilibrium, acid-base chemistry, thermodynamics, kinetics, and electrochemistry."
+              fullCourseName: "CHEMISTRY 109"
+              title: "Advanced General Chemistry"
+              meetings:
+                - buildingName: Chemistry Building
+                  room: "1435"
+                  meetingDaysList:
+                    - MONDAY
+                    - WEDNESDAY
+                    - FRIDAY
+                  meetingType: "LEC"
+                  startTime:
+                    month: 1
+                    day: 25
+                    hour: 8
+                    minute: 50
+                  endTime:
+                    month: 5
+                    day: 4
+                    hour: 9
+                    minute: 40
+                  instructors:
+                    - campusId: "9020949047"
+                      email: sam.pazicni@chem.wisc.edu
+                      name:
+                        first: Sam
+                        last: Pazicni
+                - buildingName: Chemistry Building
+                  room: "1435"
+                  meetingDaysList:
+                    - MONDAY
+                  meetingType: "LEC"
+                  startTime:
+                    month: 1
+                    day: 25
+                    hour: 19
+                    minute: 00
+                  endTime:
+                    month: 5
+                    day: 4
+                    hour: 19
+                    minute: 50
+                  instructors:
+                    - campusId: "9020949047"
+                      email: sam.pazicni@chem.wisc.edu
+                      name:
+                        first: Sam
+                        last: Pazicni
+                - meetingDaysList:
+                    - THURSDAY
+                  meetingType: "EXAM"
+                  startTime:
+                    month: 5
+                    day: 11
+                    hour: 10
+                    minute: 5
+                  endTime:
+                    month: 5
+                    day: 11
+                    hour: 12
+                    minute: 5
+                  instructors:
+                    - campusId: "9020949047"
+                      email: sam.pazicni@chem.wisc.edu
+                      name:
+                        first: Sam
+                        last: Pazicni
+                - buildingName: Chemistry Building
+                  room: "B355"
+                  meetingDaysList:
+                    - WEDNESDAY
+                  meetingType: "DIS"
+                  startTime:
+                    month: 1
+                    day: 25
+                    hour: 16
+                    minute: 35
+                  endTime:
+                    month: 5
+                    day: 4
+                    hour: 17
+                    minute: 25
+                  instructors: []
+                - buildingName: Chemistry Building
+                  room: "2331"
+                  meetingDaysList:
+                    - THURSDAY
+                  meetingType: "LAB"
+                  startTime:
+                    month: 1
+                    day: 25
+                    hour: 14
+                    minute: 25
+                  endTime:
+                    month: 5
+                    day: 4
+                    hour: 17
+                    minute: 25
+                  instructors: []
+              credit: 5
+              isAsyncronous: false
+              onlineOnly: false
+              colorCode: 0
+            - id: '024794-1234-21232'
+              courseId: "024794"
+              termCode: "1234"
+              sessionId: "21232"
+              courseName: "COMP SCI 200"
+              description: "Learn the process of incrementally developing small (200-500 lines) programs along with the fundamental Computer Science topics. These topics include: problem abstraction and decomposition, the edit-compile-run cycle, using variables of primitive and more complex data types, conditional and loop-based flow control, basic testing and debugging techniques, how to define and call functions (methods), and IO processing techniques. Also teaches and reinforces good programming practices including the use of a consistent style, and meaningful documentation. Intended for students who have no prior programming experience."
+              fullCourseName: "COMPUTER SCIENCES 200"
+              title: "Programming I"
+              meetings:
+                - buildingName: ONLINE
+                  meetingDaysList:
+                    - THURSDAY
+                  meetingType: "LEC"
+                  startTime:
+                    month: 1
+                    day: 25
+                    hour: 9
+                    minute: 30
+                  endTime:
+                    month: 5
+                    day: 4
+                    hour: 10
+                    minute: 45
+                  instructors:
+                    - email: jimw@cs.wisc.edu
+                      name:
+                        first: Jim
+                        last: Williams
+                - meetingDaysList:
+                    - WEDNESDAY
+                  meetingType: "EXAM"
+                  startTime:
+                    month: 5
+                    day: 10
+                    hour: 12
+                    minute: 25
+                  endTime:
+                    month: 5
+                    day: 10
+                    hour: 14
+                    minute: 25
+                  instructors:
+                    - email: jimw@cs.wisc.edu
+                      name:
+                        first: Jim
+                        last: Williams
+                - buildingName: ONLINE
+                  meetingDaysList:
+                    - TUESDAY
+                  meetingType: "LAB"
+                  startTime:
+                    month: 1
+                    day: 25
+                    hour: 8
+                    minute: 0
+                  endTime:
+                    month: 5
+                    day: 4
+                    hour: 9
+                    minute: 15
+                  instructors:
+                    - email: jimw@cs.wisc.edu
+                      name:
+                        first: Jim
+                        last: Williams
+              credit: 3
+              isAsyncronous: false
+              onlineOnly: true
+              colorCode: 1
+            - id: '001592-1234-37198'
+              courseId: "001592"
+              termCode: "1234"
+              sessionId: "37198"
+              courseName: "MICROBIO 100"
+              description: "Primarily for non-science majors.  Roles of microorganisms and viruses in nature, health, agriculture, pollution control and ecology. Principles of disease production, epidemiology and body defense mechanisms. Biotechnology and the genetic engineering revolution."
+              fullCourseName: "MICROBIOLOGY 100"
+              title: The Microbial World"
+              meetings:
+                - meetingType: "LEC"
+                  buildingName: ONLINE
+                  startTime:
+                    month: 1
+                    day: 25
+                  endTime:
+                    month: 5
+                    day: 4
+                  instructors:
+                    - campusId: "9042199993"
+                      email: paustian@wisc.edu
+                      name:
+                        first: Timothy
+                        last: Paustian
+                - meetingDaysList:
+                    - TUESDAY
+                  meetingType: "EXAM"
+                  startTime:
+                    month: 5
+                    day: 9
+                    hour: 19
+                    minute: 25
+                  endTime:
+                    month: 5
+                    day: 9
+                    hour: 21
+                    minute: 25
+                  instructors:
+                    - campusId: "9042199993"
+                      email: paustian@wisc.edu
+                      name:
+                        first: Timothy
+                        last: Paustian
+              credit: 3
+              isAsyncronous: true
+              onlineOnly: true
+              colorCode: 2
+            - id: '012921-1234-19416'
+              courseId: "012921"
+              termCode: "1234"
+              sessionId: "19416"
+              courseName: "MUSIC 113"
+              description: "Descriptive lectures on chamber music with performances by instructor and others."
+              fullCourseName: "MUSIC 113"
+              title: "Music in Performance"
+              meetings:
+                - buildingName: Mosse Humanities Building
+                  room: "2340"
+                  meetingDaysList:
+                    - WEDNESDAY
+                  meetingType: "LEC"
+                  startTime:
+                    month: 1
+                    day: 25
+                    hour: 13
+                    minute: 20
+                  endTime:
+                    month: 5
+                    day: 4
+                    hour: 14
+                    minute: 10
+                  instructors:
+                    - email: wienholts@chem.wisc.edu
+                      name:
+                        first: Johanna
+                        last: Wienholts
+              credit: 1
+              isAsyncronous: false
+              onlineOnly: false
+              colorCode: 3
+          eventList:
+            - id: Y29sbGVnZW1hdGVAd2lzYy5lZHUtMTIzNC1hc2RmcXdlcjEyMzQ
+              title: KSEA Meeting
+              location: Humanities 1235
+              meetingDaysList:
+                - SATURDAY
+              startTime:
+                month: 1
+                day: 25
+                hour: 17
+                minute: 30
+              endTime:
+                month: 5
+                day: 8
+                hour: 19
+                minute: 30
+              colorCode: 10
+            - id: Y29sbGVnZW1hdGVAd2lzYy5lZHUtMTIzNC1BRGlhOWRrYzkza2Q
+              title: Collegemate Dev Meeting
+              meetingDaysList:
+                - SUNDAY
+              startTime:
+                month: 1
+                day: 25
+                hour: 20
+                minute: 00
+              endTime:
+                month: 5
+                day: 8
+                hour: 22
+                minute: 00
+              memo: Personal Project
+              colorCode: 11
+  "401":
+    $ref: ../../../components/responses/401.yaml
+  "403":
+    $ref: ../../../components/responses/403.yaml
+  "404":
+    $ref: ../../../components/responses/404.yaml

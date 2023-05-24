@@ -1,0 +1,6 @@
+name: termCode
+in: path
+description: termCode indicates specific semester
+required: true
+schema:
+  type: string
