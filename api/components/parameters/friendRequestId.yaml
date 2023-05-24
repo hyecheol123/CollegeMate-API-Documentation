@@ -1,0 +1,6 @@
+name: friendRequestId
+in: path
+description: Unique ID of the friend request
+required: true
+schema:
+  type: string
