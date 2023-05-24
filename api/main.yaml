@@ -76,6 +76,31 @@ paths:
   /user/check-nickname:
     get: # Verify nickname
       $ref: paths/user/check-nickname/get.yaml
+  # Friend APIs
+  /friend:
+    get: # Get Friend List
+      $ref: paths/friend/get.yaml
+  /friend/{base64Email}:
+    delete: # Unfriend
+      $ref: paths/friend/{base64Email}/delete.yaml
+  /friend/request:
+    post: # Send Friend Request
+      $ref: paths/friend/request/post.yaml
+  /friend/request/received:
+    get: # Get Received Friend Request List
+      $ref: paths/friend/request/received/get.yaml
+  /friend/request/received/{friendRequestId}:
+    delete: # Reject Friend Request
+      $ref: paths/friend/request/received/{friendRequestId}/delete.yaml
+  /friend/request/received/{friendRequestId}/accept:
+    post: # Accept Friend Request
+      $ref: paths/friend/request/received/{friendRequestId}/accept/post.yaml
+  /friend/request/sent:
+    get: # Get Sent Friend Request List
+      $ref: paths/friend/request/sent/get.yaml
+  /friend/request/sent/{friendRequestId}:
+    delete: # Cancel sent Friend Request
+      $ref: paths/friend/request/sent/{friendRequestId}/delete.yaml
   # Notification APIs
   /notification:
     post: # Send Notification
