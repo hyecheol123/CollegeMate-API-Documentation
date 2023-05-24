@@ -11,6 +11,8 @@ description: |
   For the mobile application, you have to send application key.
 
   *403 Forbidden* may also be thrown if the friendRequestId is not belongs to the user called this API.
+
+  *404 Not Found* will be thrown if the friend request is not found.
 security:
   - accessToken: []
   - accessToken: []
@@ -24,3 +26,5 @@ responses:
     $ref: ../../../../../components/responses/401.yaml
   "403":
     $ref: ../../../../../components/responses/403.yaml
+  "404":
+    $ref: ../../../../../components/responses/404.yaml
