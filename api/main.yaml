@@ -29,7 +29,7 @@ tags:
   - name: Miscellaneous
     description: APIs for other static data, including general application data.
 servers:
-  - url: "https://collegemate.app/api"
+  - url: "https://api.collegemate.app"
 paths:
   # Authentication APIs
   /auth/request:
