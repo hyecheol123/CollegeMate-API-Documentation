@@ -35,7 +35,7 @@ responses:
           success:
             summary: Response on successful request
             value: 
-              version: v2023.001
+              version: v1.0.2
               createdAt: "2023-05-30T14:48:00.000Z"
               content: Some Legal Texts
   "403":
