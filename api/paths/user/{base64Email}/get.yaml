@@ -12,7 +12,7 @@ description: |
   *403 Forbidden* may occur with API requests from not allowed Origin.
   For the mobile application, you have to send application key.
 security: 
-  - microserviceToken: []
+  - serverAdminToken: []
   - accessToken: []
   - accessToken: []
     applicationKey: []

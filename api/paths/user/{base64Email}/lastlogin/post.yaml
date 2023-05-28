@@ -7,13 +7,13 @@ description: |
 
   If the token is missing or expired, this API would return *401 Unauthenticated*.
 
-  If the token does not belongs to the Authentication microservice, *403 Forbidden* will be thrown.
+  If the token does not belongs to the Authentication API server, *403 Forbidden* will be thrown.
 
   This API could be only called internally.
   Users could not able to use this API.
   **Only Authentication API servers could use this API**.
 security: 
-  - microserviceToken: []
+  - serverAdminToken: []
 parameters: 
   - $ref: ../../../../components/parameters/base64Email.yaml
 requestBody: 

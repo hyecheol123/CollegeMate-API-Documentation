@@ -3,7 +3,7 @@ tags:
 summary: Get Server/Admin Authentication Token (Server Use Only)
 operationId: getServerAuthToken
 description: |
-  Using microserviceKey to retrieve microserviceToken.
+  Using serverAdminKey to retrieve serverAdminToken.
 
   If the key is missing, this API would return *401 Unauthenticated*.
 
@@ -13,7 +13,7 @@ description: |
   Users could not able to use this API.
   **Only API servers could use this API**.
 security: 
-  - microserviceKey: []
+  - serverAdminKey: []
 responses:
   "200":
     description: Success
@@ -22,20 +22,20 @@ responses:
         schema:
           type: object
           properties:
-            microserviceToken:
+            serverAdminToken:
               type: string
             expiresAt:
               type: string
               format: datetime ISO String
           required:
-            - microserviceToken
+            - serverAdminToken
             - expiresAt
           additionalProperties: false
         examples:
           successSignin:
             summary: Signin Success
             value:
-              microserviceToken: '<JWT Token>'
+              serverAdminToken: '<JWT Token>'
               expiresAt: "2023-05-31T14:48:00.000Z"
   "401":
     $ref: ../../../components/responses/401.yaml
