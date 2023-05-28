@@ -147,6 +147,9 @@ paths:
   /majorlist:
     get: # Get Majors List
       $ref: paths/majorlist/get.yaml
+  /majorlist/update:
+    post: # Update Major List (Admin Use Only)
+      $ref: paths/majorlist/update/post.yaml
 components:
   securitySchemes:
     accessToken:
