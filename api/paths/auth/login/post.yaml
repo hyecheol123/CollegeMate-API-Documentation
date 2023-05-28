@@ -4,6 +4,7 @@ summary: Get Server/Admin Authentication Token (Server Use Only)
 operationId: getServerAuthToken
 description: |
   Using serverAdminKey to retrieve serverAdminToken.
+  The issued serverAdminToken is good for **24 hours**.
 
   If the key is missing, this API would return *401 Unauthenticated*.
 
