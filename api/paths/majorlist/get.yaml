@@ -13,8 +13,20 @@ description: |
 security:
   - {}
   - applicationKey: []
-parameters:
-  - $ref: ../../components/parameters/schoolDomain.yaml
+requestBody:
+  required: true
+  content:
+    application/json:
+      schema:
+        type: object
+        properties:
+          schoolDomain:
+            type: string
+        required:
+          - schoolDomain
+        additionalProperties: false
+        example:
+          schoolDomain: "wisc.edu"
 responses: 
   "200":
     description: Success
@@ -47,6 +59,8 @@ responses:
             value: 
               majorList:
                 - Undecided
+  "400":
+    $ref: ../../components/responses/400.yaml
   "403":
     $ref: ../../components/responses/403.yaml
   "404":

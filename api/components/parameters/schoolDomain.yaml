@@ -1,6 +1,0 @@
-name: schoolDomain
-in: path
-description: schoolDomain indicates the domain of specific school
-required: true
-schema:
-  type: string
