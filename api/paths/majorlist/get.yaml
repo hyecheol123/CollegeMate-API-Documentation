@@ -14,7 +14,7 @@ security:
   - {}
   - applicationKey: []
 parameters:
-  -ref: ../../components/parameters/schoolDomain.yaml
+  - $ref: ../../components/parameters/schoolDomain.yaml
 responses: 
   "200":
     description: Success
