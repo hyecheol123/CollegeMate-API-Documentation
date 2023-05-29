@@ -5,7 +5,7 @@ operationId: updateMajorList
 description: |
   Update major list by calling this API.
 
-  Noe that this operation may take a long time, so once the request has been posted, it will get *202 Accepted* response.
+  Note that this operation may take a long time, so once the request has been posted, it will get *202 Accepted* response.
   Without a boolean tag to initate force update, this API will only be called once in 5 days.
   Any requests (except for those with force update tag) that operates within 5 days from the previous update will get *409 Conflict* error.
 
