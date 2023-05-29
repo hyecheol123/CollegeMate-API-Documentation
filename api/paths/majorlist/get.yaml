@@ -3,14 +3,18 @@ tags:
 summary: Get Major List
 operationId: getMajorList
 description: |
-  Get list of available majors in alphabetical order.
+  Get list of available majors in alphabetical order from the requested school.
 
   No need of authentication.  
   However, *403 Forbidden* may occur with API requests from not allowed Origin.
   For the mobile application, you have to send application key.
+
+  *404 Not Found* may occur when the school is not registered in the database.
 security:
   - {}
   - applicationKey: []
+parameters:
+  -ref: ../../components/parameters/schoolDomain.yaml
 responses: 
   "200":
     description: Success
@@ -45,3 +49,5 @@ responses:
                 - Undecided
   "403":
     $ref: ../../components/responses/403.yaml
+  "404":
+    $ref: ../../components/responses/404.yaml
