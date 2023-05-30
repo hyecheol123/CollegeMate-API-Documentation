@@ -32,21 +32,6 @@ responses:
           type: string
           readOnly: true
           example: "X-REFRESH-TOKEN=;"
-    content:
-      application/json:
-        schema:
-          type: object
-          properties:
-            loggedOut:
-              type: boolean
-          required: 
-            - loggedOut
-          additionalProperties: false
-        examples:
-          success:
-            summary: Logout Success
-            value:
-              loggedOut: true
   "401":
     $ref: ../../../components/responses/401.yaml
   "403":

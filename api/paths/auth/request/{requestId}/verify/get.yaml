@@ -11,7 +11,7 @@ description: |
   If the token does not belongs to the certain API server, *403 Forbidden* will be thrown.
 
   This API could be only called internally.
-  Users could not able to use this API.
+  Users should not be able to use this API.
   **Only API servers could use this API**.
 security: 
   - serverAdminToken: []
