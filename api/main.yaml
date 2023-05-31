@@ -35,9 +35,6 @@ paths:
   /auth/request:
     post: # Initiate OTP Request
       $ref: paths/auth/request/post.yaml
-  /auth/request/{requestId}/resend:
-    patch: # Resend OTP Code
-      $ref: paths/auth/request/{requestId}/resend/patch.yaml
   /auth/request/{requestId}/code:
     post: # Enter OTP Code
       $ref: paths/auth/request/{requestId}/code/post.yaml
