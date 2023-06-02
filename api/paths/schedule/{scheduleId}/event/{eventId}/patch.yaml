@@ -11,11 +11,12 @@ description: |
   User can edit title, location, meetingDaysList, startTime, endTime, memo, and colorCode of the event.
   Send only the modified information.
 
-  *401 Unauthenticated* will be thrown if there is no token or expired token provided.
+  *401 Unauthenticated* will be thrown if there is no token provided.
 
   *403 Forbidden* may occur with API requests from not allowed Origin.
   For the mobile application, you have to send application key.
   This error may also be thrown if someone who are not the owner of the schedule tried to edit event/session.
+  Another cause of this error is the expiration of token.
 
   If the modification lead conflicting schedule, *409 Conflict* may occur.
 security: 

@@ -8,11 +8,12 @@ description: |
 
   If the OTP Request is expired, *409 Conflict* will be thrown.
 
-  *401 Unauthenticated* will be thrown if there is no token or expired token provided.
+  *401 Unauthenticated* will be thrown if there is no token provided.
 
   *403 Forbidden* may occur with API requests from not allowed Origin.
   For the mobile application, you have to send application key.
   This error may also be thrown if the accessToken is not associated with the user indicated in base64Email parameter.
+  The expired token can also cause *403 Forbidden* to be thrown.
 security: 
   - accessToken: []
   - accessToken: []

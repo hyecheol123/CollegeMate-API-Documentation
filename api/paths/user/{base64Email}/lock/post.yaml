@@ -6,9 +6,9 @@ description: |
   Block/Lock user for security reasons.
   Send email/notification to user after account lock.
 
-  If the token is missing or expired, this API would return *401 Unauthenticated*.
+  If the token is missing, this API would return *401 Unauthenticated*.
 
-  If the token does not belongs to the certain API servers, *403 Forbidden* will be thrown.
+  If the token is expired or does not belongs to the certain API servers, *403 Forbidden* will be thrown.
 
   This API could be only called internally.
   Users could not able to use this API.
