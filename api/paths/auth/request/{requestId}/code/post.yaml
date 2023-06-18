@@ -20,7 +20,7 @@ description: |
   If the code resent request for sudo purpose OTP request sent without refreshToken, *401 Unauthenticated* will be thrown.
   If the sent refreshToken is about to expire, flag suggesting token renewal will be sent back to client.
 
-  If the request with signin and sdo purpose sent with not existing, deleted, or locked email address, *401 Unauthenticated* will be thrown.
+  If the request with signin and sudo purpose sent with not existing, deleted, or locked email address, *401 Unauthenticated* will be thrown.
 
   *409 Conflict* may be thrown if the user try to enter code for signup request with an existing email address.
 
