@@ -4,9 +4,7 @@ summary: Renew Token
 operationId: renewToken
 description: |
   Renew accessToken using refreshToken.
-  If refreshToken is about to expire (15 min before expire), renew refreshToken together.
-
-  If new Terms and Condition version found, send boolean flag to let user know they have to agree with new terms and condition.
+  If refreshToken is about to expire (20 min before expire), renew refreshToken together.
 
   For mobile application: client should explicitly update tokens.
 
@@ -19,6 +17,18 @@ security:
   - refreshToken: []
   - refreshToken: []
     applicationKey: []
+requestBody:
+  required: false
+  content:
+    application/json:
+      schema:
+        type: object
+        properties:
+          renewRefreshToken:
+            type: boolean
+        additionalProperties: false
+        example:
+          schoolDomain: "true"
 responses:
   "200":
     description: Success
@@ -35,22 +45,6 @@ responses:
           type: string
           readOnly: true
           example: "X-REFRESH-TOKEN=abcdef1234; Domain=api.collegemate.app; Path=/auth; Secure; HttpOnly; SameSite=Strict; Expires=<Expire Date>"
-    content:
-      application/json:
-        schema:
-          type: object
-          properties:
-            needNewTNCAccpet:
-              type: boolean
-          additionalProperties: false
-        examples: 
-          success:
-            summary: Success / Accepted TNC up to date
-            value: {}
-          tncmodified:
-            summary: Success / New TNC check required
-            value:
-              needNewTNCAccpet: true
   "401":
     $ref: ../../../components/responses/401.yaml
   "403":
