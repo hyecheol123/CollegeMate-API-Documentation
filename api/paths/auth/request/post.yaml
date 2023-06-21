@@ -8,14 +8,17 @@ description: |
 
   For signup and signin OTP request, API will not verify the token.
   However, for the OTP verification requests for super user permission, API will verify the refreshToken.
-  If the request with sudo purpose sent with expired refreshToken or without refreshToken, *401 Unauthenticated* will thrown.
+  If the request with sudo purpose sent without refreshToken, *401 Unauthenticated* will thrown.
   If the sent refreshToken is about to expire, flag suggesting token renewal will be sent back to client.
 
-  If the request with signin purpose sent with not existing email address, *401 Unauthenticated* will thrown.
-  For deleted and locked account, it will work same as not existing email address. In this case, optional message will be sent with the 401 Status code, indicating whether the account has been deleted or locked.
+  If the request with signin and sudo purpose sent with not existing email address, *401 Unauthenticated* will thrown.
+  For deleted and locked account, it will work same as not existing email address. In this case, detailed error message will be sent with the 401 Status code, indicating whether the account has been deleted (`Unauthenticated - Deleted User`) or locked (`Unauthenticated - Locked User`).
 
   *403 Forbidden* may also occur with API requests from not allowed Origin.
   For the mobile application, you have to send application key.
+  Also, the expired refreshToken or invalid refreshToken can cause this error.
+
+  *409 Conflict* can be thrown if user try to signup with an existing email address.
 
   Users would get an One-Time Passcode to the email upon successfully posted OTP request.
   The code will expire in 3 minutes, and successful OTP request is valid for another 10 minutes after the verification.
@@ -81,27 +84,9 @@ responses:
   "400":
     $ref: ../../../components/responses/400.yaml
   "401":
-    description: Unauthenticated
-    content: 
-      application/json:
-        schema: 
-          type: object
-          properties: 
-            msg:
-              type: string
-          additionalProperties: false
-        examples:
-          deleted:
-            summary: Deleted Account
-            value: 
-              msg: Account Deleted
-          locked:
-            summary: Locked Account
-            value: 
-              msg: Account Locked
-          allOthers:
-            summary: All Other Cases
-            value: {}
+    description: Unauthenticated - <Optional Reasons>
   "403":
     $ref: ../../../components/responses/403.yaml
+  "409":
+    $ref: ../../../components/responses/409.yaml
   

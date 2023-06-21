@@ -10,20 +10,32 @@ description: |
 
   Also, this API will check the current accepted TNC version of user (for signin request).
   If user need to accept new TNC, boolean flag will be sent.
+
+  For signin OTP request, if this API is called from mobile application, user can send `staySignedIn` boolean flag.
+  If this flag set to true, the expiration time for refreshToken will be 30 days.
+  If this flag is set for requests from non-mobile client, it will throw *400 Bad Request*.
   
   For signup and signin OTP request, API will not verify the token.
-  However, for the resend code operation of OTP verification requests for super user permission, API will verify the refreshToken.
-  If the code resent request for sudo purpose OTP request sent with expired refreshToken or without refreshToken, *401 Unauthenticated* will be thrown.
+  However, for the enter code operation of OTP verification requests to get super user permission, API will verify the refreshToken.
+  If the code resent request for sudo purpose OTP request sent without refreshToken, *401 Unauthenticated* will be thrown.
   If the sent refreshToken is about to expire, flag suggesting token renewal will be sent back to client.
 
+  If the request with signin and sudo purpose sent with not existing, deleted, or locked email address, *401 Unauthenticated* will be thrown.
+
+  *409 Conflict* may be thrown if the user try to enter code for signup request with an existing email address.
+
   If the user sent the token not belongs to the owner of the OTP request, *403 Forbidden* will be thrown.
+
+  Expired refreshToken will cause *403 Forbidden* error.
 
   *403 Forbidden* may also occur with API requests from not allowed Origin.
   For the mobile application, you have to send application key.
 
   If the user fail to send matching email address associated with the *requestId*, *400 Bad Request* will be thrown.
 
-  If the code is expired, *409 Conflict* will be thrown.
+  If the code is expired, or the request is already verified, *409 Conflict* will be thrown.
+
+  When the passcode is wrong, *499 Passcode Not Match* is thrown.
 security: 
   - {}
   - applicationKey: []
@@ -42,10 +54,16 @@ requestBody:
           email:
             type: string
             format: email
+          passcode:
+            type: string
+          staySignedIn:
+            type: boolean
         required: 
           - email
+          - passcode
         example:
           email: 'collegemate@wisc.edu'
+          passcode: '123456'
         additionalProperties: false
 responses: 
   "200":
@@ -81,13 +99,13 @@ responses:
         schema:
           type: string
           readOnly: true
-          example: "X-ACCESS-TOKEN=abcdef1234; Domain=api.bshs.or.kr; Path=/; Secure; HttpOnly; SameSite=Strict; Expires=<Expire Date>"
+          example: "X-ACCESS-TOKEN=abcdef1234; Domain=api.collegemate.app; Path=/; Secure; HttpOnly; SameSite=Strict; Expires=<Expire Date>"
       "\0Set-Cookie":
         description: "Refresh Token"
         schema:
           type: string
           readOnly: true
-          example: "X-REFRESH-TOKEN=abcdef1234; Domain=api.bshs.or.kr; Path=/auth; Secure; HttpOnly; SameSite=Strict; Expires=<Expire Date>"
+          example: "X-REFRESH-TOKEN=abcdef1234; Domain=api.collegemate.app; Path=/auth; Secure; HttpOnly; SameSite=Strict; Expires=<Expire Date>"
     content:
       application/json:
         schema:

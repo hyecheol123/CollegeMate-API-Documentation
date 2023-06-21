@@ -5,10 +5,11 @@ operationId: verifyNickname
 description: |
   Check whether the nickname the user wants to use is available or not.
 
-  *401 Unauthenticated* will be thrown if there is no token or expired token provided.
+  *401 Unauthenticated* will be thrown if there is no token provided.
 
   *403 Forbidden* may occur with API requests from not allowed Origin.
   For the mobile application, you have to send application key.
+  This error can also be thrown if the token is expired.
 security: 
   - accessToken: []
   - accessToken: []

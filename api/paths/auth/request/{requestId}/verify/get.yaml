@@ -6,15 +6,15 @@ description: |
   Other APIs relies on the OTP Request will check whether the OTP request were fulfilled or not with this API.
   Upon successful request, responseBody will have boolean flag indicating whether the OTP request were fulfilled or not.
 
-  If the token is missing or expired, this API would return *401 Unauthenticated*.
+  If the token is missing, this API would return *401 Unauthenticated*.
 
-  If the token does not belongs to the microservices, *403 Forbidden* will be thrown.
+  If the token is expired or does not belongs to the certain API server, *403 Forbidden* will be thrown.
 
   This API could be only called internally.
-  Users could not able to use this API.
+  Users should not be able to use this API.
   **Only API servers could use this API**.
 security: 
-  - microserviceToken: []
+  - serverAdminToken: []
 parameters: 
   - $ref: ../../../../../components/parameters/OTPRequestId.yaml
 responses: 

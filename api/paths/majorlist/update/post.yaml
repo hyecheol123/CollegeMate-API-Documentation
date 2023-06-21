@@ -1,0 +1,45 @@
+tags:
+  - Miscellaneous
+summary: Update Major List (Admin Use Only)
+operationId: updateMajorList
+description: |
+  Update major list by calling this API.
+
+  Note that this operation may take a long time, so once the request has been posted, it will get *202 Accepted* response.
+  Without a boolean tag to initate force update, this API will only be called once in 5 days.
+  Any requests (except for those with force update tag) that operates within 5 days from the previous update will get *409 Conflict* error.
+
+  If the token is missing, this API would return *401 Unauthenticated*.
+
+  If the token is expired or does not belongs to the admin, *403 Forbidden* will be thrown.
+
+  This API could be only called internally.
+  Users could not able to use this API.
+  **Only Admin could use this API**.
+security:
+  - serverAdminToken: []
+requestBody:
+  required: false
+  content: 
+    application/json:
+      schema: 
+        type: object
+        properties: 
+          forceUpdate:
+            type: boolean
+        required: 
+          - forceUpdate
+        additionalProperties: false
+      example: 
+        forceUpdate: true
+responses:
+  "202":
+    description: Request Accepted
+  "400": 
+    $ref: ../../../components/responses/400.yaml
+  "401":
+    $ref: ../../../components/responses/401.yaml
+  "403":
+    $ref: ../../../components/responses/403.yaml
+  "409":
+    $ref: ../../../components/responses/409.yaml

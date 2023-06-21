@@ -5,12 +5,13 @@ operationId: rejectFriendRequest
 description: |
   Reject a friend request from a user.
 
-  *401 Unauthenticated* will be thrown if there is no token or expired token provided.
+  *401 Unauthenticated* will be thrown if there is no token provided.
 
   *403 Forbidden* may also occur with API requests from not allowed Origin.
   For the mobile application, you have to send application key.
 
   *403 Forbidden* may also be thrown if the friendRequestId is not belongs to the user called this API.
+  This error can also be thrown if the given token is already expired.
 
   *404 Not Found* will be thrown if the friend request is not found.
 security:

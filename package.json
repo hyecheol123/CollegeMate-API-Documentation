@@ -1,6 +1,6 @@
 {
   "name": "collegemate-api-documentation",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "API Documentation for Collegemate Project",
   "scripts": {
     "start": "redocly preview-docs",
@@ -20,6 +20,6 @@
   },
   "homepage": "https://github.com/hyecheol123/Collegemate-API-Documentation#readme",
   "dependencies": {
-    "@redocly/cli": "^1.0.0-beta.127"
+    "@redocly/cli": "^1.0.0-beta.128"
   }
 }

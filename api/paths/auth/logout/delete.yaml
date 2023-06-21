@@ -8,10 +8,11 @@ description: |
 
   For mobile application: client should explicitly remove tokens.
 
-  *401 Unauthenticated* will be thrown if there is no token or expired token provided.
+  *401 Unauthenticated* will be thrown if there is no token provided.
 
   *403 Forbidden* may also occur with API requests from not allowed Origin.
   For the mobile application, you have to send application key.
+  Also, expired token can cause this error.
 security: 
   - refreshToken: []
   - refreshToken: []
@@ -32,21 +33,6 @@ responses:
           type: string
           readOnly: true
           example: "X-REFRESH-TOKEN=;"
-    content:
-      application/json:
-        schema:
-          type: object
-          properties:
-            loggedOut:
-              type: boolean
-          required: 
-            - loggedOut
-          additionalProperties: false
-        examples:
-          success:
-            summary: Logout Success
-            value:
-              loggedOut: true
   "401":
     $ref: ../../../components/responses/401.yaml
   "403":

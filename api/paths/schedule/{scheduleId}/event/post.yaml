@@ -10,11 +10,12 @@ description: |
   To add session, user should provide the sessionId and colorCode
   To add event, user should provide title, location (optional), meetingDaysList, startTime, endTime, memo (optional), and colorCode
 
-  *401 Unauthenticated* will be thrown if there is no token or expired token provided.
+  *401 Unauthenticated* will be thrown if there is no token provided.
 
   *403 Forbidden* may occur with API requests from not allowed Origin.
   For the mobile application, you have to send application key.
   This error may also be thrown if someone who are not the owner of the schedule tried to add event/session to the schedule.
+  This error can also be thrown if the given token is already expired.
 
   If the user try to add the session/event with conflicting schedule, *409 Conflict* may occur.
 security: 

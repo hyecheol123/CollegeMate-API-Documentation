@@ -8,10 +8,11 @@ description: |
   Get list of recent notifications in chronological order.
   Notifications within 7 days will be returned, up to 20 notifications.
 
-  *401 Unauthenticated* will be thrown if there is no token or expired token provided.
+  *401 Unauthenticated* will be thrown if there is no token provided.
 
   *403 Forbidden* may also occur with API requests from not allowed Origin.
   For the mobile application, you have to send application key.
+  This error can also be thrown if the given token is already expired.
 security:
   - accessToken: []
   - accessToken: []
