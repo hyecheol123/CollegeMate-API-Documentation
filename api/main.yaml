@@ -54,22 +54,22 @@ paths:
   /user:
     post: # Create User
       $ref: paths/user/post.yaml
-  /user/{base64Email}:
+  /user/profile/{base64Email}:
     delete: # Delete Account
-      $ref: paths/user/{base64Email}/delete.yaml
+      $ref: paths/user/profile/{base64Email}/delete.yaml
     patch: # Update User profile
-      $ref: paths/user/{base64Email}/patch.yaml
+      $ref: paths/user/profile/{base64Email}/patch.yaml
     get: # Get User Profile
-      $ref: paths/user/{base64Email}/get.yaml
-  /user/{base64Email}/accepttnc:
+      $ref: paths/user/profile/{base64Email}/get.yaml
+  /user/profile/{base64Email}/accepttnc:
     post: # Accept new Terms and Conditions
-      $ref: paths/user/{base64Email}/accepttnc/post.yaml
-  /user/{base64Email}/lastlogin:
+      $ref: paths/user/profile/{base64Email}/accepttnc/post.yaml
+  /user/profile/{base64Email}/lastlogin:
     post: # Update Last Login (Authentication Server Use Only)
-      $ref: paths/user/{base64Email}/lastlogin/post.yaml
-  /user/{base64Email}/lock:
+      $ref: paths/user/profile/{base64Email}/lastlogin/post.yaml
+  /user/profile/{base64Email}/lock:
     post: # Lock User (Server Use Only)
-      $ref: paths/user/{base64Email}/lock/post.yaml
+      $ref: paths/user/profile/{base64Email}/lock/post.yaml
   /user/check-nickname:
     get: # Verify nickname
       $ref: paths/user/check-nickname/get.yaml

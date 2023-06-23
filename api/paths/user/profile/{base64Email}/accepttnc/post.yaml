@@ -20,7 +20,7 @@ security:
   - accessToken: []
     applicationKey: []
 parameters: 
-  - $ref: ../../../../components/parameters/base64Email.yaml
+  - $ref: ../../../../../components/parameters/base64Email.yaml
 requestBody: 
   required: true
   content:
@@ -39,12 +39,12 @@ responses:
   "200":
     description: Success
   "400":
-    $ref: ../../../../components/responses/400.yaml
+    $ref: ../../../../../components/responses/400.yaml
   "401":
-    $ref: ../../../../components/responses/401.yaml
+    $ref: ../../../../../components/responses/401.yaml
   "403":
-    $ref: ../../../../components/responses/403.yaml
+    $ref: ../../../../../components/responses/403.yaml
   "404":
-    $ref: ../../../../components/responses/404.yaml
+    $ref: ../../../../../components/responses/404.yaml
   "409":
-    $ref: ../../../../components/responses/409.yaml
+    $ref: ../../../../../components/responses/409.yaml
