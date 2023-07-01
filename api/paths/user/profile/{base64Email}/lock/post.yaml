@@ -4,7 +4,7 @@ summary: Lock User (Server Use Only)
 operationId: lockUser
 description: |
   Block/Lock user for security reasons.
-  Send email/notification to user after account lock.
+  Send email to user after account lock.
 
   If the token is missing, this API would return *401 Unauthenticated*.
 
