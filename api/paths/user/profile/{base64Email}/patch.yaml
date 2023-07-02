@@ -15,7 +15,7 @@ description: |
   This error may also be thrown if the accessToken is not associated with the user indicated in base64Email parameter.
   The expired token will also throw this error.
   
-  *409 Conflict* will be thrown if the user is already locked or deleted.
+  *403 Conflict* may also be thrown if the user is already locked or deleted.
 security: 
   - accessToken: []
   - accessToken: []
@@ -52,5 +52,3 @@ responses:
     $ref: ../../../../components/responses/403.yaml
   "404":
     $ref: ../../../../components/responses/404.yaml
-  "409":
-    $ref: ../../../../components/responses/409.yaml

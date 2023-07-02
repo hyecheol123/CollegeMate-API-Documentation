@@ -6,8 +6,6 @@ description: |
   When Terms and Condition updated, this API is used to get consent from users that they are agree with our new terms and condition.
   Terms and condition text should be retrieved from separated API.
 
-  *409 Conflict* could be thrown if the tncVersion does not indicates the current version of terms and condition.
-
   *401 Unauthenticated* will be thrown if there is no token provided.
 
   *403 Forbidden* may occur with API requests from not allowed Origin.
@@ -15,6 +13,10 @@ description: |
   This error can also be thrown if the provided token is expired.
   
   *403 Forbidden* may also be thrown if the given token is not associated with the user email given in the path parameter
+
+  *403 Conflict* may also be thrown if the user is already locked or deleted.
+  
+  *409 Conflict* could be thrown if the tncVersion does not indicates the current version of terms and condition.
 security:
   - accessToken: []
   - accessToken: []
