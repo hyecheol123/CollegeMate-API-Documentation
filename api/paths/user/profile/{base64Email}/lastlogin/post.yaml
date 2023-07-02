@@ -8,6 +8,8 @@ description: |
   If the token is missing, this API would return *401 Unauthenticated*.
 
   If the token is expired or does not belongs to the Authentication API server, *403 Forbidden* will be thrown.
+  
+  *409 Conflict* will be thrown if the user is already locked or deleted.
 
   This API could be only called internally.
   Users could not able to use this API.
@@ -42,3 +44,5 @@ responses:
     $ref: ../../../../../components/responses/403.yaml
   "404":
     $ref: ../../../../../components/responses/404.yaml
+  "409":
+    $ref: ../../../../../components/responses/409.yaml
