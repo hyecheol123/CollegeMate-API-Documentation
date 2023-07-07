@@ -16,6 +16,9 @@ description: |
   The expired token will also throw this error.
   
   *403 Forbidden* may also be thrown if the user is already locked or deleted.
+
+  *409 Conflict* may be thrown if the requested new nickname is used by other user.
+  This means that Front End did not correctly check for duplicated nickname before make request to this API.
 security: 
   - accessToken: []
   - accessToken: []
@@ -52,3 +55,5 @@ responses:
     $ref: ../../../../components/responses/403.yaml
   "404":
     $ref: ../../../../components/responses/404.yaml
+  "409":
+    $ref: ../../../../components/responses/409.yaml
