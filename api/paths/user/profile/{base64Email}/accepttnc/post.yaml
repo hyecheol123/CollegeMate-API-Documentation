@@ -14,7 +14,7 @@ description: |
   
   *403 Forbidden* may also be thrown if the given token is not associated with the user email given in the path parameter
 
-  *403 Conflict* may also be thrown if the user is already locked or deleted.
+  *403 Forbidden* may also be thrown if the user is already locked or deleted.
   
   *409 Conflict* could be thrown if the tncVersion does not indicates the current version of terms and condition.
 security:

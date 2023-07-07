@@ -15,7 +15,7 @@ description: |
   This error may also be thrown if the accessToken is not associated with the user indicated in base64Email parameter.
   The expired token will also throw this error.
   
-  *403 Conflict* may also be thrown if the user is already locked or deleted.
+  *403 Forbidden* may also be thrown if the user is already locked or deleted.
 security: 
   - accessToken: []
   - accessToken: []
