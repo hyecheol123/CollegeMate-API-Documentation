@@ -6,8 +6,6 @@ description: |
   Delete Account upon user's request.
   **Need OTP Verification** as this is may cause catastrophic result.
 
-  If the OTP Request is expired, *409 Conflict* will be thrown.
-
   *401 Unauthenticated* will be thrown if there is no token provided.
 
   *403 Forbidden* may occur with API requests from not allowed Origin.
@@ -16,6 +14,13 @@ description: |
   The expired token can also cause *403 Forbidden* to be thrown.
   
   *403 Forbidden* may also be thrown if the user is already locked or deleted.
+
+  *403 Forbidden* may also be thrown in following cases regarding OTP:
+  - OTP is not verified.
+  - OTP purpose is not "sudo".
+  - OTP does not belong to the user indicated in base64Email parameter.
+
+  If the OTP Request is expired, *409 Conflict* will be thrown.
 security: 
   - accessToken: []
   - accessToken: []
