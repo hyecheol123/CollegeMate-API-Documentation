@@ -16,6 +16,7 @@ description: |
   *403 Forbidden* may also be thrown if the user is already locked or deleted.
 
   *403 Forbidden* may also be thrown in following cases regarding OTP:
+  - OTP does not exist.
   - OTP is not verified.
   - OTP purpose is not "sudo".
   - OTP does not belong to the user indicated in base64Email parameter.
