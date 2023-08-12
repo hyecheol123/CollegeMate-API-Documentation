@@ -24,8 +24,6 @@ tags:
     description: API for displaying and modifying user's friend list
   - name: Schedule
     description: API for displaying and modifying user's schedule
-  - name: Notification
-    description: API for handling push notification
   - name: Miscellaneous
     description: APIs for other static data, including general application data.
 servers:
@@ -127,13 +125,6 @@ paths:
   /schedule/course-list/{termCode}/update:
     post: # Update Course List (Admin Use Only)
       $ref: paths/schedule/course-list/{termCode}/update/post.yaml
-  # Notification APIs
-  /notification:
-    post: # Send Notification
-      $ref: paths/notification/post.yaml
-  /notification/list:
-    get: # Retrieve Notification
-      $ref: paths/notification/list/get.yaml
   # Miscellaneous APIs
   /announcement:
     get: # Get Announcements
