@@ -14,12 +14,17 @@ description: |
   For the mobile application, you have to send application key.
   This error may also be thrown if the accessToken is not associated with the user indicated in base64Email parameter.
   The expired token will also throw this error.
+  
+  *403 Forbidden* may also be thrown if the user is already locked or deleted.
+
+  *409 Conflict* may be thrown if the requested new nickname is used by other user.
+  This means that Front End did not correctly check for duplicated nickname before make request to this API.
 security: 
   - accessToken: []
   - accessToken: []
     applicationKey: []
 parameters: 
-  - $ref: ../../../components/parameters/base64Email.yaml
+  - $ref: ../../../../components/parameters/base64Email.yaml
 requestBody: 
   required: true
   content:
@@ -43,10 +48,12 @@ responses:
   "200":
     description: Successfully Modified
   "400":
-    $ref: ../../../components/responses/400.yaml
+    $ref: ../../../../components/responses/400.yaml
   "401":
-    $ref: ../../../components/responses/401.yaml
+    $ref: ../../../../components/responses/401.yaml
   "403":
-    $ref: ../../../components/responses/403.yaml
+    $ref: ../../../../components/responses/403.yaml
   "404":
-    $ref: ../../../components/responses/404.yaml
+    $ref: ../../../../components/responses/404.yaml
+  "409":
+    $ref: ../../../../components/responses/409.yaml
