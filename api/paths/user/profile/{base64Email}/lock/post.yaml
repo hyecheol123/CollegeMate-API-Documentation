@@ -10,7 +10,7 @@ description: |
 
   If the token is expired or does not belongs to the certain API servers, *403 Forbidden* will be thrown.
 
-  *409 Conflict* will be thrown if the user is already locked.
+  *409 Conflict* will be thrown if the user is already locked or deleted.
 
   This API could be only called internally.
   Users could not able to use this API.
