@@ -12,8 +12,9 @@ description: |
   This error can also be thrown if the given token is already expired.
 
   *404 Not Found* will be thrown if the target user is not found.
+  This error also occurs when the targetEmail belong to locked or deleted user.
 
-  *409 Conflict* will be thrown if the target user is already a friend.
+  *409 Conflict* will be thrown if the target user is already a friend or request has already been sent (or received).
 security:
   - accessToken: []
   - accessToken: []
