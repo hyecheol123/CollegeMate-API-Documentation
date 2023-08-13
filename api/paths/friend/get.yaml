@@ -25,25 +25,8 @@ responses:
             friendList:
               type: array
               items:
-                type: object
-                properties: 
-                  nickname:
-                    type: string
-                  email:
-                    type: string
-                    format: email
-                  major:
-                    type: string
-                  graduationYear:
-                    type: integer
-                    minimum: 2015
-                    maximum: 2028
-                required: 
-                  - nickname
-                  - email
-                  - major
-                  - graduationYear
-                additionalProperties: false
+                type: string
+                format: email
           additionalProperties: false
           required: 
             - friendList
@@ -52,18 +35,9 @@ responses:
             summary: Response on successful request
             value: 
               friendList:
-                - email: "shan258@wisc.edu"
-                  nickname: Steve
-                  major: Computer Sciences
-                  graduationYear: 2024
-                - email: "dkim01@wisc.edu"
-                  nickname: DickDick
-                  major: Computer Science
-                  graduationYear: 2023
-                - email: "jjang43@wisc.edu"
-                  nickname: WhoAMI
-                  major: Finance
-                  graduationYear: 2026
+                - "shan258@wisc.edu"
+                - "dkim01@wisc.edu"
+                - "jjang43@wisc.edu"
   "401":
     $ref: ../../components/responses/401.yaml
   "403":
