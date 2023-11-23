@@ -1,6 +1,6 @@
 # See https://redoc.ly/docs/cli/configuration/ for more information.
 apis:
-  main@v1.2.0:
+  main@v1.2.1:
     root: api/main.yaml
 extends:
   - recommended

@@ -14,6 +14,8 @@ description: |
   This error can also be thrown if the given token is already expired.
 
   *404 Not Found* will be thrown if the friend request is not found.
+
+  *409 Conflict* will be thrown if the friend request is already accepted or users are already friends.
 security:
   - accessToken: []
   - accessToken: []
