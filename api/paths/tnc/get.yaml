@@ -25,7 +25,15 @@ responses:
               type: string
               format: datetime ISO String
             content:
-              type: string
+              type: object
+              properties:
+                privacyAct:
+                  type: string
+                termsAndConditions:
+                  type: string
+              required:
+                - privacyAct
+                - termsAndConditions
           required:
             - version
             - createdAt
@@ -37,7 +45,9 @@ responses:
             value: 
               version: v1.0.2
               createdAt: "2023-05-30T14:48:00.000Z"
-              content: Some Legal Texts
+              content:
+                privacyAct: Some Privacy Agreement
+                termsAndConditions: Some Terms and Conditions
   "403":
     $ref: ../../components/responses/403.yaml
   "404":
