@@ -16,7 +16,7 @@ description: |
 security: 
   - accessToken: []
   - accessToken: []
-    refreshToken: []
+    applicationKey: []
 parameters:
   - $ref: ../../../components/parameters/scheduleId.yaml
 responses: 

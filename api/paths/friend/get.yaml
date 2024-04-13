@@ -5,15 +5,29 @@ operationId: getFriendList
 description: |
   Get list of all fiends of the user.
 
+  Server admin calls require email as a request body, any other request with body will not be accepted.
+
   *401 Unauthenticated* will be thrown if there is no token provided.
 
   *403 Forbidden* may also occur with API requests from not allowed Origin.
   For the mobile application, you have to send application key.
   Another cause of this error is expiration of token.
+
+  *404 Not Found* will be thrown if server admin call does not have a request body.
 security:
+  - serverAdminToken: []
   - accessToken: []
   - accessToken: []
     applicationKey: []
+requestBody: 
+  content:
+    application/json:
+      schema:
+        type: object
+        properties:
+          email:
+            type: string
+        additionalProperties: false
 responses: 
   "200":
     description: Success
@@ -38,7 +52,11 @@ responses:
                 - "shan258@wisc.edu"
                 - "dkim01@wisc.edu"
                 - "jjang43@wisc.edu"
+  "400":
+    $ref: ../../components/responses/400.yaml
   "401":
     $ref: ../../components/responses/401.yaml
   "403":
     $ref: ../../components/responses/403.yaml
+  "404":
+    $ref: ../../components/responses/404.yaml
