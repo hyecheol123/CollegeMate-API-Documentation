@@ -7,6 +7,8 @@ description: |
 
   Server admin calls require email as a request body, any other request with body will not be accepted.
 
+  *400 Bad Request* will be thrown if server admin call does not have a request body or user request has a request body.
+
   *401 Unauthenticated* will be thrown if there is no token provided.
 
   *403 Forbidden* may also occur with API requests from not allowed Origin.
