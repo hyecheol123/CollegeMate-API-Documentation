@@ -7,7 +7,8 @@ description: |
 
   Server admin calls require email as a request body, any other request with body will not be accepted.
 
-  *400 Bad Request* will be thrown if server admin call does not have a request body or user request has a request body.
+  *400 Bad Request* will be thrown if server admin call does not have a request body or user request has 
+  a request body. Also if server admin call does not have a request body, it will be thrown.
 
   *401 Unauthenticated* will be thrown if there is no token provided.
 
@@ -15,7 +16,6 @@ description: |
   For the mobile application, you have to send application key.
   Another cause of this error is expiration of token.
 
-  *404 Not Found* will be thrown if server admin call does not have a request body.
 security:
   - serverAdminToken: []
   - accessToken: []
@@ -60,5 +60,3 @@ responses:
     $ref: ../../components/responses/401.yaml
   "403":
     $ref: ../../components/responses/403.yaml
-  "404":
-    $ref: ../../components/responses/404.yaml

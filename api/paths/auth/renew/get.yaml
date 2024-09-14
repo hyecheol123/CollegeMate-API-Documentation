@@ -5,6 +5,7 @@ operationId: renewToken
 description: |
   Renew accessToken using refreshToken.
   If non-signup purpose refreshToken is about to expire (20 min before expire), renew refreshToken together.
+  Successful renewal will return new accessToken, refreshToken, and id/email of the serverAdmin/user.
 
   For mobile application: client should explicitly update tokens.
 
@@ -53,17 +54,16 @@ responses:
         schema: 
           type: object
           properties: 
-            email:
+            id:
               type: string
-              format: email
+          required:
+            - id
           additionalProperties: false
-          required: 
-            - email
         examples: 
-          success:
+          id:
             summary: Response on successful request
             value: 
-              email: "hyecheol.jang@wisc.edu"
+              id: "random@wisc.edu"
   "400":
     $ref: ../../../components/responses/400.yaml
   "401":
