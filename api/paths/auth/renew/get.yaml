@@ -48,6 +48,21 @@ responses:
           type: string
           readOnly: true
           example: "X-REFRESH-TOKEN=abcdef1234; Domain=api.collegemate.app; Path=/auth; Secure; HttpOnly; SameSite=Strict; Expires=<Expire Date>"
+    content: 
+      application/json:
+        schema: 
+          type: object
+          properties: 
+            email:
+              type: string
+          required:
+            - email
+          additionalProperties: false
+        examples: 
+          email:
+            summary: Response on successful request
+            value: 
+              email: "random@wisc.edu"
   "400":
     $ref: ../../../components/responses/400.yaml
   "401":
