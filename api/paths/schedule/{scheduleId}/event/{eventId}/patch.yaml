@@ -38,8 +38,6 @@ requestBody:
             enum:
               - event
               - session
-          sessionId:
-            type: string
           title:
             type: string
           location:
