@@ -20,6 +20,6 @@
   },
   "homepage": "https://github.com/hyecheol123/Collegemate-API-Documentation#readme",
   "dependencies": {
-    "@redocly/cli": "^1.4.1"
+    "@redocly/cli": "^1.9.1"
   }
 }
